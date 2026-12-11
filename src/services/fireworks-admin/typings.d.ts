@@ -1,0 +1,1038 @@
+declare namespace API {
+  type AdminDeptResponse = {
+    /** 部门ID */
+    id?: number;
+    /** 父部门ID，根节点为 -1 */
+    parentId?: number;
+    /** 层级路径 */
+    treePath?: string;
+    /** 部门名称 */
+    deptName?: string;
+    /** 同级排序 */
+    sortNum?: number;
+    /** 负责人用户ID */
+    leaderUserId?: number;
+    /** 联系电话 */
+    contactPhone?: string;
+    /** 联系邮箱 */
+    contactEmail?: string;
+    /** 备注 */
+    description?: string;
+    /** 是否内置 */
+    builtin?: boolean;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 创建时间 */
+    createdAt?: string;
+    /** 子部门 */
+    children?: any;
+  };
+
+  type AdminDeptUpsertRequest = {
+    /** 部门ID（更新时必填） */
+    id?: number;
+    /** 父部门ID，根节点为 -1 */
+    parentId?: number;
+    /** 部门名称 */
+    deptName: string;
+    /** 同级排序 */
+    sortNum?: number;
+    /** 负责人用户ID */
+    leaderUserId?: number;
+    /** 联系电话 */
+    contactPhone?: string;
+    /** 联系邮箱 */
+    contactEmail?: string;
+    /** 备注 */
+    description?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+  };
+
+  type AdminLoginLogPageRequest = {
+    /** 当前页（Offset模式使用） */
+    current?: number;
+    /** 每页大小 */
+    size?: number;
+    /** 上一页返回的游标（Cursor模式使用） */
+    cursor?: string;
+    /** 用户ID */
+    userId?: number;
+    /** 登录类型 (10:手机验证码登录, 20:账号密码登录) */
+    loginType?: 10 | 20;
+    /** 凭据类型 (10:手机号, 20:邮箱, 30:登录账号, 40:微信) */
+    credentialType?: 10 | 20 | 30 | 40;
+    /** 是否成功 */
+    isSuccess?: boolean;
+    /** 客户端IP */
+    clientIp?: string;
+    /** 开始时间 */
+    startTime?: string;
+    /** 结束时间 */
+    endTime?: string;
+    /** 排序方式 */
+    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+  };
+
+  type AdminLoginLogResponse = {
+    /** 日志ID */
+    id?: number;
+    /** 用户ID */
+    userId?: number;
+    /** 登录类型 (10:手机验证码登录, 20:账号密码登录) */
+    loginType?: 10 | 20;
+    /** 凭据类型 (10:手机号, 20:邮箱, 30:登录账号, 40:微信) */
+    credentialType?: 10 | 20 | 30 | 40;
+    /** 凭据脱敏值 */
+    credentialMask?: string;
+    /** 客户端类型 (10:Web, 20:App, 30:小程序, 40:PC, 90:未知) */
+    clientType?: number;
+    /** 客户端IP */
+    clientIp?: string;
+    /** 凭据脱敏值 */
+    clientVersion?: string;
+    /** 客户端IP */
+    ipLocation?: string;
+    /** 浏览器 */
+    browser?: string;
+    /** 客户端版本 */
+    os?: string;
+    /** 关联会话 ID（UUID） */
+    sessionId?: string;
+    /** 浏览器 */
+    isSuccess?: boolean;
+    /** 操作系统 */
+    failReason?: string;
+    /** 是否成功 */
+    createdAt?: string;
+  };
+
+  type AdminMenuResponse = {
+    /** 菜单ID */
+    id?: number;
+    /** 父菜单ID，根节点为 -1 */
+    parentId?: number;
+    /** 层级路径 */
+    treePath?: string;
+    /** 菜单名称 */
+    title?: string;
+    /** 前端路由路径 */
+    path?: string;
+    /** 同级排序 */
+    sortNum?: number;
+    /** 创建时间 */
+    createdAt?: string;
+    /** 子菜单 */
+    children?: any;
+  };
+
+  type AdminMenuUpsertRequest = {
+    /** 菜单ID（更新时必填） */
+    id?: number;
+    /** 父菜单ID，根节点为 -1 */
+    parentId: number;
+    /** 菜单名称 */
+    title: string;
+    /** 前端路由路径 */
+    path: string;
+    /** 同级排序 */
+    sortNum?: number;
+  };
+
+  type AdminOptLogPageRequest = {
+    /** 当前页（Offset模式使用） */
+    current?: number;
+    /** 每页大小 */
+    size?: number;
+    /** 上一页返回的游标（Cursor模式使用） */
+    cursor?: string;
+    /** 操作人工号 */
+    operatorName?: string;
+    /** 所属模块 */
+    module?: string;
+    /** 操作日志类型 (10:新增, 20:修改, 30:删除, 40:导出, 50:其他) */
+    type?: 10 | 20 | 30 | 40 | 50;
+    /** 操作状态 */
+    status?: boolean;
+    /** 客户端IP */
+    ip?: string;
+    /** 开始时间 */
+    startTime?: string;
+    /** 结束时间 */
+    endTime?: string;
+    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
+    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+  };
+
+  type AdminOptLogResponse = {
+    /** 日志ID */
+    id?: number;
+    /** 所属模块 */
+    module?: string;
+    /** 操作日志类型 (10:新增, 20:修改, 30:删除, 40:导出, 50:其他) */
+    type?: 10 | 20 | 30 | 40 | 50;
+    /** 操作描述 */
+    description?: string;
+    /** 操作状态 */
+    status?: boolean;
+    /** 操作人ID */
+    operatorId?: number;
+    /** 操作人工号 */
+    operatorName?: string;
+    /** 客户端IP */
+    ip?: string;
+    /** 浏览器 */
+    browser?: string;
+    /** 操作系统 */
+    os?: string;
+    /** 请求URI */
+    requestUri?: string;
+    /** 请求参数 */
+    argsJson?: string;
+    /** 错误信息 */
+    errorMsg?: string;
+    /** 执行耗时 */
+    costTime?: string;
+    /** 操作时间 */
+    operatedAt?: string;
+  };
+
+  type AdminRoleDataScopeRequest = {
+    /** 角色ID */
+    roleId: number;
+    /** 数据权限资源 (user:用户) */
+    resource: "user";
+    /** 数据范围 (10:全部, 20:本人, 30:本部门, 40:本部门及下级, 50:自定义) */
+    scopeType?: 10 | 20 | 30 | 40 | 50;
+    /** 自定义范围：可见部门ID（scopeType = CUSTOM 时有效） */
+    deptIds?: number[];
+    /** 自定义范围：可见用户ID（scopeType = CUSTOM 时有效） */
+    userIds?: number[];
+  };
+
+  type AdminRoleMenuAssignRequest = {
+    /** 角色ID */
+    roleId: number;
+    /** 菜单ID列表 */
+    menuIds?: number[];
+  };
+
+  type AdminRolePageRequest = {
+    /** 当前页（Offset模式使用） */
+    current?: number;
+    /** 每页大小 */
+    size?: number;
+    /** 上一页返回的游标（Cursor模式使用） */
+    cursor?: string;
+    /** 角色名称 */
+    roleName?: string;
+    /** 角色编码 */
+    roleCode?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
+    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+  };
+
+  type AdminRoleResponse = {
+    /** 角色ID */
+    id?: number;
+    /** 角色名称 */
+    roleName?: string;
+    /** 角色编码 */
+    roleCode?: string;
+    /** 描述 */
+    description?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 创建时间 */
+    createdAt?: string;
+    /** 菜单ID列表 */
+    menuIds?: number[];
+    /** 「用户」资源上的数据范围（未配置时为 ALL） */
+    userDataScopeType?: 10 | 20 | 30 | 40 | 50;
+    /** 自定义范围：可见部门ID（userDataScopeType = CUSTOM 时有值） */
+    userDataScopeDeptIds?: number[];
+    /** 自定义范围：可见用户ID（userDataScopeType = CUSTOM 时有值） */
+    userDataScopeUserIds?: number[];
+  };
+
+  type AdminRoleUpsertRequest = {
+    /** 角色ID (更新时必填) */
+    id?: number;
+    /** 角色名 */
+    roleName: string;
+    /** 角色代码 */
+    roleCode: string;
+    /** 备注 */
+    description?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 菜单ID列表（分配权限时使用） */
+    menuIds?: number[];
+  };
+
+  type AdminUserPageRequest = {
+    /** 当前页（Offset模式使用） */
+    current?: number;
+    /** 每页大小 */
+    size?: number;
+    /** 上一页返回的游标（Cursor模式使用） */
+    cursor?: string;
+    /** 关键字：姓名 / 昵称 */
+    keyword?: string;
+    /** 所属部门ID */
+    deptId?: number;
+    /** 用户状态 (10:正常, 20:锁定, 30:停用) */
+    status?: 10 | 20 | 30;
+    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
+    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+  };
+
+  type AdminUserResponse = {
+    /** 用户ID */
+    id?: number;
+    /** 用户编号（对外标识） */
+    userNo?: string;
+    /** 登录账号 */
+    account?: string;
+    /** 手机号 */
+    phone?: string;
+    /** 邮箱 */
+    email?: string;
+    /** 昵称 */
+    nickname?: string;
+    /** 真实姓名 */
+    realName?: string;
+    /** 性别 (10:未知, 20:男, 30:女) */
+    gender?: 10 | 20 | 30;
+    /** 生日 */
+    birthday?: string;
+    /** 头像逻辑 URL */
+    avatarUrl?: string;
+    /** 用户状态 (10:正常, 20:锁定, 30:停用) */
+    status?: 10 | 20 | 30;
+    /** 最后登录时间 */
+    lastLoginAt?: string;
+    /** 创建时间 */
+    createdAt?: string;
+    /** 所属部门（admin_user.dept_id，1:1） */
+    dept?: DeptInfo;
+    /** 角色列表 */
+    roles?: RoleInfo[];
+  };
+
+  type AdminUserUpsertRequest = {
+    /** 用户ID（更新时必填） */
+    id?: number;
+    /** 真实姓名 */
+    realName: string;
+    /** 昵称 */
+    nickname?: string;
+    /** 所属部门ID */
+    deptId?: number;
+    /** 性别 (10:未知, 20:男, 30:女) */
+    gender?: 10 | 20 | 30;
+    /** 生日 */
+    birthday?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 登录账号（创建必填） */
+    account?: string;
+    /** 密码（创建必填；更新时为空表示不变） */
+    password?: string;
+    /** 手机号（可选登录凭据） */
+    phone?: string;
+    /** 邮箱（可选登录凭据；更新时传空串表示解绑） */
+    email?: string;
+    /** 所属部门ID */
+    roleIds?: number[];
+  };
+
+  type BatchDeleteRequest = {
+    /** ID列表 */
+    ids: number[];
+  };
+
+  type cancelUserParams = {
+    id: number;
+  };
+
+  type CaptchaCheckRequest = {
+    /** 验证码 ID（生成接口返回） */
+    id: string;
+    /** SDK 原样回传的轨迹数据 */
+    data: ImageCaptchaTrack;
+  };
+
+  type CaptchaGetRequest = {
+    /** 行为验证码类型 (10:滑块, 20:旋转, 30:滑动还原, 40:文字点选, 50:工作量证明) */
+    captchaType?: 10 | 20 | 30 | 40 | 50;
+  };
+
+  type CaptchaGetResponse = {
+    /** 验证码ID（校验时回传） */
+    id?: string;
+    /** tianai 引擎类型标识（如 SLIDER / WORD_IMAGE_CLICK） */
+    type?: string;
+    /** 背景图（Base64 或 URL，由 SDK 决定） */
+    backgroundImage?: string;
+    /** 模板图 */
+    templateImage?: string;
+    /** 背景图标签 */
+    backgroundImageTag?: string;
+    /** 模板图标签 */
+    templateImageTag?: string;
+    /** 背景图宽度 */
+    backgroundImageWidth?: number;
+    /** 背景图高度 */
+    backgroundImageHeight?: number;
+    /** 模板图宽度 */
+    templateImageWidth?: number;
+    /** 模板图高度 */
+    templateImageHeight?: number;
+    /** 验证码类型专属数据（tianai SDK 原样消费） */
+    data?: any;
+  };
+
+  type CurrentAdminUserResponse = {
+    /** 用户ID */
+    userId?: number;
+    /** 登录账号 */
+    account?: string;
+    /** 昵称 */
+    nickname?: string;
+    /** 真实姓名 */
+    realName?: string;
+    /** 头像 ObjectKey */
+    avatarKey?: string;
+    /** 性别 (10:未知, 20:男, 30:女) */
+    gender?: 10 | 20 | 30;
+    /** 生日 */
+    birthday?: string;
+    /** 手机号 */
+    phone?: string;
+    /** 邮箱 */
+    email?: string;
+    /** 用户状态 (10:正常, 20:锁定, 30:停用) */
+    status?: 10 | 20 | 30;
+    /** 最后登录时间 */
+    lastLoginAt?: string;
+    /** 角色列表 */
+    roles?: RoleInfo[];
+    /** 权限码集合（按钮级权限控制） */
+    permissions?: string[];
+    /** 所属部门（admin_user.dept_id，1:1） */
+    dept?: DeptInfo;
+    /** 可见路由树（admin_menu） */
+    routers?: RouterResponse[];
+  };
+
+  type DataVersionResponse = {
+    /** 数据编码 */
+    dataCode?: string;
+    /** 版本号 */
+    version?: number;
+  };
+
+  type deleteDeptParams = {
+    id: number;
+  };
+
+  type deleteMenuParams = {
+    id: number;
+  };
+
+  type DeptInfo = {
+    /** 部门ID */
+    id?: number;
+    /** 部门名称 */
+    deptName?: string;
+  };
+
+  type DictItemPageRequest = {
+    /** 当前页（Offset模式使用） */
+    current?: number;
+    /** 每页大小 */
+    size?: number;
+    /** 上一页返回的游标（Cursor模式使用） */
+    cursor?: string;
+    /** 所属字典类型编码 */
+    typeCode?: string;
+    /** 字典标签（模糊） */
+    label?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
+    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+  };
+
+  type DictItemResponse = {
+    /** 字典项ID */
+    id?: number;
+    /** 所属字典类型编码 */
+    typeCode?: string;
+    /** 字典标签 */
+    label?: string;
+    /** 字典值 */
+    value?: string;
+    /** 样式类名 */
+    cssClass?: string;
+    /** 同级显示顺序 */
+    sortNum?: number;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 备注 */
+    description?: string;
+    /** 创建时间 */
+    createdAt?: string;
+  };
+
+  type DictItemUpsertRequest = {
+    /** id（修改时必填） */
+    id?: number;
+    /** 所属字典类型编码（dict_type.code） */
+    typeCode: string;
+    /** 字典标签 */
+    label: string;
+    /** 字典值（同一类型下唯一） */
+    value: string;
+    /** 样式类名 */
+    cssClass?: string;
+    /** 同级显示顺序 */
+    sortNum: number;
+    /** 是否启用（false:停用 true:启用） */
+    enabled: boolean;
+    /** 备注 */
+    description?: string;
+  };
+
+  type DictTypeCodeRequest = {
+    /** 字典类型编码 */
+    code: string;
+  };
+
+  type DictTypePageRequest = {
+    /** 当前页（Offset模式使用） */
+    current?: number;
+    /** 每页大小 */
+    size?: number;
+    /** 上一页返回的游标（Cursor模式使用） */
+    cursor?: string;
+    /** 字典名称（模糊） */
+    name?: string;
+    /** 字典类型编码（模糊） */
+    code?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
+    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+  };
+
+  type DictTypeResponse = {
+    /** 字典类型ID */
+    id?: number;
+    /** 字典名称 */
+    name?: string;
+    /** 字典类型编码 */
+    code?: string;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 是否内置（内置类型禁止删除） */
+    isBuiltin?: boolean;
+    /** 备注 */
+    description?: string;
+    /** 创建时间 */
+    createdAt?: string;
+  };
+
+  type DictTypeUpsertRequest = {
+    /** id（修改时必填） */
+    id?: number;
+    /** 字典名称 */
+    name: string;
+    /** 字典类型编码（新增时必传，修改时忽略） */
+    code?: string;
+    /** 是否启用（false:停用 true:启用） */
+    enabled: boolean;
+    /** 备注 */
+    description?: string;
+  };
+
+  type disableUserParams = {
+    id: number;
+  };
+
+  type enableUserParams = {
+    id: number;
+  };
+
+  type getDeptByIdParams = {
+    id: number;
+  };
+
+  type getMenuByIdParams = {
+    id: number;
+  };
+
+  type getRoleByIdParams = {
+    id: number;
+  };
+
+  type getRoleMenuIdsParams = {
+    id: number;
+  };
+
+  type getUserByIdParams = {
+    id: number;
+  };
+
+  type ImageCaptchaTrack = {
+    bgImageWidth?: number;
+    bgImageHeight?: number;
+    templateImageWidth?: number;
+    templateImageHeight?: number;
+    startTime?: number;
+    stopTime?: number;
+    left?: number;
+    top?: number;
+    trackList?: Track[];
+    data?: any;
+  };
+
+  type LoginRequest = {
+    /** 用户类型 (10:管理端用户) */
+    userType: 10;
+    /** 登录标识（登录账号 / 邮箱 / 手机号，服务端自动识别） */
+    credential: string;
+    /** 登录类型 (10:手机验证码登录, 20:账号密码登录) */
+    loginType: 10 | 20;
+    /** 短信验证码（手机验证码登录时必填） */
+    code?: string;
+    /** 密码（账号密码登录时必填） */
+    password?: string;
+    /** 行为验证码校验 token（账号密码登录时必填） */
+    captchaVerification?: string;
+  };
+
+  type LoginResponse = {
+    /** 访问令牌（JWT，仅承载 sessionId 与 tokenType） */
+    accessToken?: string;
+    /** 刷新令牌（JWT） */
+    refreshToken?: string;
+    /** 访问令牌有效期（秒） */
+    expire?: number;
+    /** 会话标识（门禁与日志排查用） */
+    sessionId?: string;
+  };
+
+  type OptionResponse = {
+    /** 选项值：数值枚举为数字，语义码枚举为字符串，字典项为数字 */
+    value?: any;
+    /** 选项文本 */
+    text?: string;
+  };
+
+  type PageResponseAdminLoginLogResponse = {
+    /** 分页数据 */
+    records?: AdminLoginLogResponse[];
+    /** 当前页（Offset模式） */
+    current?: number;
+    /** 分页大小 */
+    size?: number;
+    /** 总数（Offset 模式必填） */
+    total?: number;
+    /** 是否有下一页（Cursor 模式） */
+    hasMore?: boolean;
+    /** 下一页游标（Cursor模式使用） */
+    nextCursor?: string;
+  };
+
+  type PageResponseAdminOptLogResponse = {
+    /** 分页数据 */
+    records?: AdminOptLogResponse[];
+    /** 当前页（Offset模式） */
+    current?: number;
+    /** 分页大小 */
+    size?: number;
+    /** 总数（Offset 模式必填） */
+    total?: number;
+    /** 是否有下一页（Cursor 模式） */
+    hasMore?: boolean;
+    /** 下一页游标（Cursor模式使用） */
+    nextCursor?: string;
+  };
+
+  type PageResponseAdminRoleResponse = {
+    /** 分页数据 */
+    records?: AdminRoleResponse[];
+    /** 当前页（Offset模式） */
+    current?: number;
+    /** 分页大小 */
+    size?: number;
+    /** 总数（Offset 模式必填） */
+    total?: number;
+    /** 是否有下一页（Cursor 模式） */
+    hasMore?: boolean;
+    /** 下一页游标（Cursor模式使用） */
+    nextCursor?: string;
+  };
+
+  type PageResponseAdminUserResponse = {
+    /** 分页数据 */
+    records?: AdminUserResponse[];
+    /** 当前页（Offset模式） */
+    current?: number;
+    /** 分页大小 */
+    size?: number;
+    /** 总数（Offset 模式必填） */
+    total?: number;
+    /** 是否有下一页（Cursor 模式） */
+    hasMore?: boolean;
+    /** 下一页游标（Cursor模式使用） */
+    nextCursor?: string;
+  };
+
+  type PageResponseDictItemResponse = {
+    /** 分页数据 */
+    records?: DictItemResponse[];
+    /** 当前页（Offset模式） */
+    current?: number;
+    /** 分页大小 */
+    size?: number;
+    /** 总数（Offset 模式必填） */
+    total?: number;
+    /** 是否有下一页（Cursor 模式） */
+    hasMore?: boolean;
+    /** 下一页游标（Cursor模式使用） */
+    nextCursor?: string;
+  };
+
+  type PageResponseDictTypeResponse = {
+    /** 分页数据 */
+    records?: DictTypeResponse[];
+    /** 当前页（Offset模式） */
+    current?: number;
+    /** 分页大小 */
+    size?: number;
+    /** 总数（Offset 模式必填） */
+    total?: number;
+    /** 是否有下一页（Cursor 模式） */
+    hasMore?: boolean;
+    /** 下一页游标（Cursor模式使用） */
+    nextCursor?: string;
+  };
+
+  type PhoneCaptchaRequest = {
+    /** 手机号 */
+    phone: string;
+    /** 验证码场景 (10:登录, 20:重置密码) */
+    scene: 10 | 20;
+    /** 用户类型 (10:管理端用户) */
+    userType: 10;
+    /** 行为验证码校验token */
+    captchaVerification: string;
+  };
+
+  type RefreshTokenRequest = {
+    /** refreshToken */
+    refreshToken: string;
+  };
+
+  type ResultAdminDeptResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminDeptResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultAdminMenuResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminMenuResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultAdminRoleResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminRoleResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultAdminUserResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminUserResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultBoolean = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: boolean;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultCaptchaGetResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: CaptchaGetResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultCurrentAdminUserResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: CurrentAdminUserResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultListAdminDeptResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminDeptResponse[];
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultListAdminMenuResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminMenuResponse[];
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultListAdminRoleResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminRoleResponse[];
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultListDataVersionResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: DataVersionResponse[];
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultListLong = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: number[];
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultListOptionResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: OptionResponse[];
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultLoginResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: LoginResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultObject = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: any;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultPageResponseAdminLoginLogResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: PageResponseAdminLoginLogResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultPageResponseAdminOptLogResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: PageResponseAdminOptLogResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultPageResponseAdminRoleResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: PageResponseAdminRoleResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultPageResponseAdminUserResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: PageResponseAdminUserResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultPageResponseDictItemResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: PageResponseDictItemResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultPageResponseDictTypeResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: PageResponseDictTypeResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultUploadCredentialResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: UploadCredentialResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type RoleInfo = {
+    /** 角色ID */
+    id?: number;
+    /** 角色名称 */
+    roleName?: string;
+    /** 角色编码 */
+    roleCode?: string;
+  };
+
+  type RouterResponse = {
+    /** 菜单ID */
+    id?: number;
+    /** 父菜单ID（-1=根节点） */
+    parentId?: number;
+    /** 菜单名称 */
+    title?: string;
+    /** 前端路由路径（与前端路由表一致） */
+    path?: string;
+    /** 同级显示顺序 */
+    sortNum?: number;
+    /** 子路由 */
+    children?: any;
+  };
+
+  type Track = {
+    x?: number;
+    y?: number;
+    t?: number;
+    type?: string;
+  };
+
+  type UploadCredentialRequest = {
+    /** 上传目录 (10:用户头像, 20:用户上传的附件, 30:商品图片, 40:文章封面图) */
+    dir: 10 | 20 | 30 | 40;
+    /** 文件名 */
+    fileName: string;
+    /** 文件 MIME 类型（如 image/jpeg），用于签发凭证及 OSS 签名一致性 */
+    contentType?: string;
+    /** 凭证有效期（秒），可为空 */
+    expireSeconds?: number;
+  };
+
+  type UploadCredentialResponse = {
+    /** 对象存储 ObjectKey */
+    objectKey?: string;
+    /** 文件回显地址 */
+    displayUrl?: string;
+    /** 上传URL */
+    url?: string;
+    /** 直传时需要携带的额外请求头，可能为空 */
+    headers?: Record<string, any>;
+    /** 凭证过期时间戳（毫秒） */
+    expiration?: number;
+  };
+}
