@@ -14,7 +14,7 @@
     "biome:lint": "biome lint",
     "biome": "biome check --write",
     "tsc": "tsc --noEmit",
-    "openapi": "max openapi",
+    "openapi": "max openapi && node scripts/gen-openapi-enums.mjs",
     "doctor": "react-doctor .",
     "prepare": "npx husky && max setup"
   },
@@ -30,7 +30,6 @@
     "@tanstack/react-query": "^5.104.5",
     "antd": "^6.6.7",
     "antd-style": "^4.1.0",
-    "china-division": "^2.7.0",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",
     "highlight.js": "^11.12.0",

@@ -2,12 +2,12 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
-/** 校验行为验证码 POST /captcha/v1/check */
+/** 校验行为验证码 POST /captcha/check */
 export async function checkBehaviorCaptcha(
   body: API.CaptchaCheckRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultBoolean>("/captcha/v1/check", {
+  return request<API.ResultBoolean>("/captcha/check", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -17,12 +17,12 @@ export async function checkBehaviorCaptcha(
   });
 }
 
-/** 生成行为验证码 POST /captcha/v1/get */
+/** 生成行为验证码 POST /captcha/generate */
 export async function getBehaviorCaptcha(
   body: API.CaptchaGetRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultCaptchaGetResponse>("/captcha/v1/get", {
+  return request<API.ResultCaptchaGetResponse>("/captcha/generate", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,12 +32,12 @@ export async function getBehaviorCaptcha(
   });
 }
 
-/** 发送手机验证码 POST /captcha/v1/phone/send */
+/** 发送手机验证码 POST /captcha/phone/send */
 export async function sendPhoneCaptcha(
   body: API.PhoneCaptchaRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/captcha/v1/phone/send", {
+  return request<API.ResultObject>("/captcha/phone/send", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

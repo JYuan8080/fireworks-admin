@@ -1,13 +1,13 @@
 /**
  * @see https://umijs.org/docs/max/access#access
  * */
-import type { CurrentUser } from '@/services/auth';
-
 export default function access(
-  initialState: { currentUser?: CurrentUser } | undefined,
+  initialState: { currentUser?: API.CurrentAdminUserResponse } | undefined,
 ) {
   const { currentUser } = initialState ?? {};
   return {
-    canAdmin: currentUser && currentUser.access === 'admin',
+    canAdmin: !!currentUser?.roles?.some((role) =>
+      /admin/i.test(role.roleCode || ''),
+    ),
   };
 }

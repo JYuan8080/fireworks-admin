@@ -17,6 +17,12 @@ export default [
     component: './Welcome',
   },
   {
+    path: '/account/settings',
+    name: '个人设置',
+    component: './account/settings',
+    hideInMenu: true,
+  },
+  {
     path: '/admin',
     name: '管理页',
     icon: 'crown',
@@ -38,8 +44,13 @@ export default [
     redirect: '/welcome',
   },
   {
+    path: '/403',
+    component: './exception/403',
+    layout: false,
+  },
+  {
     component: './exception/404',
     layout: false,
-    path: './*',
+    path: '/*',
   },
 ];

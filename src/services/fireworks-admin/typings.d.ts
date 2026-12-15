@@ -58,12 +58,10 @@ declare namespace API {
     cursor?: string;
     /** 用户ID */
     userId?: number;
-    /** 登录类型 (10:手机验证码登录, 20:账号密码登录) */
-    loginType?: 10 | 20;
-    /** 凭据类型 (10:手机号, 20:邮箱, 30:登录账号, 40:微信) */
-    credentialType?: 10 | 20 | 30 | 40;
+    loginType?: LoginType;
+    credentialType?: CredentialType;
     /** 是否成功 */
-    isSuccess?: boolean;
+    success?: boolean;
     /** 客户端IP */
     clientIp?: string;
     /** 开始时间 */
@@ -71,7 +69,7 @@ declare namespace API {
     /** 结束时间 */
     endTime?: string;
     /** 排序方式 */
-    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+    sortType?: SortType;
   };
 
   type AdminLoginLogResponse = {
@@ -79,10 +77,8 @@ declare namespace API {
     id?: number;
     /** 用户ID */
     userId?: number;
-    /** 登录类型 (10:手机验证码登录, 20:账号密码登录) */
-    loginType?: 10 | 20;
-    /** 凭据类型 (10:手机号, 20:邮箱, 30:登录账号, 40:微信) */
-    credentialType?: 10 | 20 | 30 | 40;
+    loginType?: LoginType;
+    credentialType?: CredentialType;
     /** 凭据脱敏值 */
     credentialMask?: string;
     /** 客户端类型 (10:Web, 20:App, 30:小程序, 40:PC, 90:未知) */
@@ -100,7 +96,7 @@ declare namespace API {
     /** 关联会话 ID（UUID） */
     sessionId?: string;
     /** 浏览器 */
-    isSuccess?: boolean;
+    success?: boolean;
     /** 操作系统 */
     failReason?: string;
     /** 是否成功 */
@@ -150,18 +146,16 @@ declare namespace API {
     operatorName?: string;
     /** 所属模块 */
     module?: string;
-    /** 操作日志类型 (10:新增, 20:修改, 30:删除, 40:导出, 50:其他) */
-    type?: 10 | 20 | 30 | 40 | 50;
-    /** 操作状态 */
-    status?: boolean;
+    type?: OptLogType;
+    /** 是否成功 */
+    success?: boolean;
     /** 客户端IP */
-    ip?: string;
+    clientIp?: string;
     /** 开始时间 */
     startTime?: string;
     /** 结束时间 */
     endTime?: string;
-    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
-    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+    sortType?: SortType;
   };
 
   type AdminOptLogResponse = {
@@ -169,18 +163,17 @@ declare namespace API {
     id?: number;
     /** 所属模块 */
     module?: string;
-    /** 操作日志类型 (10:新增, 20:修改, 30:删除, 40:导出, 50:其他) */
-    type?: 10 | 20 | 30 | 40 | 50;
+    type?: OptLogType;
     /** 操作描述 */
     description?: string;
-    /** 操作状态 */
-    status?: boolean;
+    /** 是否成功 */
+    success?: boolean;
     /** 操作人ID */
     operatorId?: number;
     /** 操作人工号 */
     operatorName?: string;
     /** 客户端IP */
-    ip?: string;
+    clientIp?: string;
     /** 浏览器 */
     browser?: string;
     /** 操作系统 */
@@ -191,8 +184,8 @@ declare namespace API {
     argsJson?: string;
     /** 错误信息 */
     errorMsg?: string;
-    /** 执行耗时 */
-    costTime?: string;
+    /** 执行耗时（毫秒） */
+    costMs?: number;
     /** 操作时间 */
     operatedAt?: string;
   };
@@ -200,10 +193,8 @@ declare namespace API {
   type AdminRoleDataScopeRequest = {
     /** 角色ID */
     roleId: number;
-    /** 数据权限资源 (user:用户) */
-    resource: "user";
-    /** 数据范围 (10:全部, 20:本人, 30:本部门, 40:本部门及下级, 50:自定义) */
-    scopeType?: 10 | 20 | 30 | 40 | 50;
+    resource: DataScopeResource;
+    scopeType?: DataScopeType;
     /** 自定义范围：可见部门ID（scopeType = CUSTOM 时有效） */
     deptIds?: number[];
     /** 自定义范围：可见用户ID（scopeType = CUSTOM 时有效） */
@@ -230,8 +221,7 @@ declare namespace API {
     roleCode?: string;
     /** 是否启用 */
     enabled?: boolean;
-    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
-    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+    sortType?: SortType;
   };
 
   type AdminRoleResponse = {
@@ -250,7 +240,7 @@ declare namespace API {
     /** 菜单ID列表 */
     menuIds?: number[];
     /** 「用户」资源上的数据范围（未配置时为 ALL） */
-    userDataScopeType?: 10 | 20 | 30 | 40 | 50;
+    userDataScopeType?: DataScopeType;
     /** 自定义范围：可见部门ID（userDataScopeType = CUSTOM 时有值） */
     userDataScopeDeptIds?: number[];
     /** 自定义范围：可见用户ID（userDataScopeType = CUSTOM 时有值） */
@@ -283,10 +273,8 @@ declare namespace API {
     keyword?: string;
     /** 所属部门ID */
     deptId?: number;
-    /** 用户状态 (10:正常, 20:锁定, 30:停用) */
-    status?: 10 | 20 | 30;
-    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
-    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+    status?: UserStatus;
+    sortType?: SortType;
   };
 
   type AdminUserResponse = {
@@ -304,14 +292,12 @@ declare namespace API {
     nickname?: string;
     /** 真实姓名 */
     realName?: string;
-    /** 性别 (10:未知, 20:男, 30:女) */
-    gender?: 10 | 20 | 30;
+    gender?: Gender;
     /** 生日 */
     birthday?: string;
     /** 头像逻辑 URL */
     avatarUrl?: string;
-    /** 用户状态 (10:正常, 20:锁定, 30:停用) */
-    status?: 10 | 20 | 30;
+    status?: UserStatus;
     /** 最后登录时间 */
     lastLoginAt?: string;
     /** 创建时间 */
@@ -331,8 +317,7 @@ declare namespace API {
     nickname?: string;
     /** 所属部门ID */
     deptId?: number;
-    /** 性别 (10:未知, 20:男, 30:女) */
-    gender?: 10 | 20 | 30;
+    gender?: Gender;
     /** 生日 */
     birthday?: string;
     /** 是否启用 */
@@ -366,8 +351,7 @@ declare namespace API {
   };
 
   type CaptchaGetRequest = {
-    /** 行为验证码类型 (10:滑块, 20:旋转, 30:滑动还原, 40:文字点选, 50:工作量证明) */
-    captchaType?: 10 | 20 | 30 | 40 | 50;
+    captchaType?: CaptchaType;
   };
 
   type CaptchaGetResponse = {
@@ -395,6 +379,12 @@ declare namespace API {
     data?: any;
   };
 
+  type CaptchaScene = 10 | 20;
+
+  type CaptchaType = 10 | 20 | 30 | 40 | 50;
+
+  type CredentialType = 10 | 20 | 30 | 40;
+
   type CurrentAdminUserResponse = {
     /** 用户ID */
     userId?: number;
@@ -405,17 +395,15 @@ declare namespace API {
     /** 真实姓名 */
     realName?: string;
     /** 头像 ObjectKey */
-    avatarKey?: string;
-    /** 性别 (10:未知, 20:男, 30:女) */
-    gender?: 10 | 20 | 30;
+    avatarUrl?: string;
+    gender?: Gender;
     /** 生日 */
     birthday?: string;
     /** 手机号 */
     phone?: string;
     /** 邮箱 */
     email?: string;
-    /** 用户状态 (10:正常, 20:锁定, 30:停用) */
-    status?: 10 | 20 | 30;
+    status?: UserStatus;
     /** 最后登录时间 */
     lastLoginAt?: string;
     /** 角色列表 */
@@ -427,6 +415,10 @@ declare namespace API {
     /** 可见路由树（admin_menu） */
     routers?: RouterResponse[];
   };
+
+  type DataScopeResource = "user";
+
+  type DataScopeType = 10 | 20 | 30 | 40 | 50;
 
   type DataVersionResponse = {
     /** 数据编码 */
@@ -463,8 +455,7 @@ declare namespace API {
     label?: string;
     /** 是否启用 */
     enabled?: boolean;
-    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
-    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+    sortType?: SortType;
   };
 
   type DictItemResponse = {
@@ -525,8 +516,7 @@ declare namespace API {
     code?: string;
     /** 是否启用 */
     enabled?: boolean;
-    /** 排序类型 (10:最新加入, 20:最早加入, 30:最新操作, 40:最早操作, 50:最新登录, 60:最早登录) */
-    sortType?: 10 | 20 | 30 | 40 | 50 | 60;
+    sortType?: SortType;
   };
 
   type DictTypeResponse = {
@@ -539,7 +529,7 @@ declare namespace API {
     /** 是否启用 */
     enabled?: boolean;
     /** 是否内置（内置类型禁止删除） */
-    isBuiltin?: boolean;
+    builtin?: boolean;
     /** 备注 */
     description?: string;
     /** 创建时间 */
@@ -567,12 +557,19 @@ declare namespace API {
     id: number;
   };
 
+  type Gender = 10 | 20 | 30;
+
   type getDeptByIdParams = {
     id: number;
   };
 
   type getMenuByIdParams = {
     id: number;
+  };
+
+  type getRegionChildrenParams = {
+    /** 上级行政区划代码；为空查省级根节点 */
+    parentCode?: string;
   };
 
   type getRoleByIdParams = {
@@ -601,18 +598,16 @@ declare namespace API {
   };
 
   type LoginRequest = {
-    /** 用户类型 (10:管理端用户) */
-    userType: 10;
+    userType: UserType;
     /** 登录标识（登录账号 / 邮箱 / 手机号，服务端自动识别） */
     credential: string;
-    /** 登录类型 (10:手机验证码登录, 20:账号密码登录) */
-    loginType: 10 | 20;
+    loginType: LoginType;
     /** 短信验证码（手机验证码登录时必填） */
     code?: string;
     /** 密码（账号密码登录时必填） */
     password?: string;
-    /** 行为验证码校验 token（账号密码登录时必填） */
-    captchaVerification?: string;
+    /** 行为验证码 ID（/captcha/generate 返回的 captchaId；账号密码登录时必填） */
+    captchaId?: string;
   };
 
   type LoginResponse = {
@@ -626,12 +621,16 @@ declare namespace API {
     sessionId?: string;
   };
 
+  type LoginType = 10 | 20;
+
   type OptionResponse = {
     /** 选项值：数值枚举为数字，语义码枚举为字符串，字典项为数字 */
     value?: any;
     /** 选项文本 */
     text?: string;
   };
+
+  type OptLogType = 10 | 20 | 30 | 40 | 50;
 
   type PageResponseAdminLoginLogResponse = {
     /** 分页数据 */
@@ -726,17 +725,46 @@ declare namespace API {
   type PhoneCaptchaRequest = {
     /** 手机号 */
     phone: string;
-    /** 验证码场景 (10:登录, 20:重置密码) */
-    scene: 10 | 20;
-    /** 用户类型 (10:管理端用户) */
-    userType: 10;
-    /** 行为验证码校验token */
-    captchaVerification: string;
+    scene: CaptchaScene;
+    userType: UserType;
+    /** 行为验证码 ID（/captcha/generate 返回的 captchaId） */
+    captchaId: string;
   };
 
   type RefreshTokenRequest = {
     /** refreshToken */
     refreshToken: string;
+  };
+
+  type RegionResponse = {
+    /** 行政区划代码（业务主键） */
+    code?: string;
+    /** 上级行政区划代码；省级为 null */
+    parentCode?: string;
+    /** 官方层级：1 省级 / 2 地级 / 3 县级 / 4 乡级，允许跳号 */
+    level?: number;
+    /** 官方建制类型（省 / 地级市 / 市辖区 / 县 / 街道 / 镇 …） */
+    type?: string;
+    /** 官方标准名 */
+    name?: string;
+    /** 简称 */
+    shortName?: string;
+    /** 展示名（重名消歧） */
+    displayName?: string;
+    /** 全称 */
+    fullName?: string;
+    /** 全拼 */
+    pinyin?: string;
+    /** 拼音首字母（A-Z） */
+    firstLetter?: string;
+    /** 是否热门城市 */
+    hot?: boolean;
+    /** 是否启用 */
+    enabled?: boolean;
+    /** 同级显示顺序 */
+    sortNum?: number;
+    /** 是否存在启用中的下级；前端级联据此判断是否可继续展开 */
+    hasChildren?: boolean;
   };
 
   type ResultAdminDeptResponse = {
@@ -882,6 +910,17 @@ declare namespace API {
     system?: string;
   };
 
+  type ResultListRegionResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: RegionResponse[];
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
   type ResultLoginResponse = {
     /** 业务码 */
     code?: number;
@@ -1005,6 +1044,8 @@ declare namespace API {
     children?: any;
   };
 
+  type SortType = 10 | 20 | 30 | 40 | 50 | 60;
+
   type Track = {
     x?: number;
     y?: number;
@@ -1013,8 +1054,7 @@ declare namespace API {
   };
 
   type UploadCredentialRequest = {
-    /** 上传目录 (10:用户头像, 20:用户上传的附件, 30:商品图片, 40:文章封面图) */
-    dir: 10 | 20 | 30 | 40;
+    dir: UploadDirectory;
     /** 文件名 */
     fileName: string;
     /** 文件 MIME 类型（如 image/jpeg），用于签发凭证及 OSS 签名一致性 */
@@ -1035,4 +1075,10 @@ declare namespace API {
     /** 凭证过期时间戳（毫秒） */
     expiration?: number;
   };
+
+  type UploadDirectory = 10 | 20 | 30 | 40;
+
+  type UserStatus = 10 | 20 | 30;
+
+  type UserType = 10;
 }

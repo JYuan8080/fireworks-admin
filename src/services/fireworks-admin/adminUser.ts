@@ -2,12 +2,12 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
-/** 新增用户 POST /system/v1/users/add */
+/** 新增用户 POST /system/users/add */
 export async function addUser(
   body: API.AdminUserUpsertRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/users/add", {
+  return request<API.ResultObject>("/system/users/add", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -17,13 +17,13 @@ export async function addUser(
   });
 }
 
-/** 注销用户（释放登录凭据） POST /system/v1/users/cancel */
+/** 注销用户（释放登录凭据） POST /system/users/cancel */
 export async function cancelUser(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.cancelUserParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/users/cancel", {
+  return request<API.ResultObject>("/system/users/cancel", {
     method: "POST",
     params: {
       ...params,
@@ -32,12 +32,12 @@ export async function cancelUser(
   });
 }
 
-/** 删除用户 POST /system/v1/users/delete */
+/** 删除用户 POST /system/users/delete */
 export async function deleteUsers(
   body: API.BatchDeleteRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/users/delete", {
+  return request<API.ResultObject>("/system/users/delete", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -47,13 +47,13 @@ export async function deleteUsers(
   });
 }
 
-/** 获取用户详情 POST /system/v1/users/detail */
+/** 获取用户详情 POST /system/users/detail */
 export async function getUserById(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.getUserByIdParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultAdminUserResponse>("/system/v1/users/detail", {
+  return request<API.ResultAdminUserResponse>("/system/users/detail", {
     method: "POST",
     params: {
       ...params,
@@ -62,13 +62,13 @@ export async function getUserById(
   });
 }
 
-/** 禁用用户 POST /system/v1/users/disable */
+/** 禁用用户 POST /system/users/disable */
 export async function disableUser(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.disableUserParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/users/disable", {
+  return request<API.ResultObject>("/system/users/disable", {
     method: "POST",
     params: {
       ...params,
@@ -77,13 +77,13 @@ export async function disableUser(
   });
 }
 
-/** 启用用户 POST /system/v1/users/enable */
+/** 启用用户 POST /system/users/enable */
 export async function enableUser(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.enableUserParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/users/enable", {
+  return request<API.ResultObject>("/system/users/enable", {
     method: "POST",
     params: {
       ...params,
@@ -92,21 +92,13 @@ export async function enableUser(
   });
 }
 
-/** 获取当前用户信息 POST /system/v1/users/info */
-export async function getUserInfo(options?: { [key: string]: any }) {
-  return request<API.ResultCurrentAdminUserResponse>("/system/v1/users/info", {
-    method: "POST",
-    ...(options || {}),
-  });
-}
-
-/** 分页查询用户 POST /system/v1/users/page */
+/** 分页查询用户 POST /system/users/page */
 export async function getUserPage(
   body: API.AdminUserPageRequest,
   options?: { [key: string]: any }
 ) {
   return request<API.ResultPageResponseAdminUserResponse>(
-    "/system/v1/users/page",
+    "/system/users/page",
     {
       method: "POST",
       headers: {
@@ -118,12 +110,20 @@ export async function getUserPage(
   );
 }
 
-/** 更新用户 POST /system/v1/users/update */
+/** 获取当前用户信息 POST /system/users/self */
+export async function getUserInfo(options?: { [key: string]: any }) {
+  return request<API.ResultCurrentAdminUserResponse>("/system/users/self", {
+    method: "POST",
+    ...(options || {}),
+  });
+}
+
+/** 更新用户 POST /system/users/update */
 export async function updateUser(
   body: API.AdminUserUpsertRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/users/update", {
+  return request<API.ResultObject>("/system/users/update", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -5,6 +5,7 @@
 import * as fileDirectUpload from "./fileDirectUpload";
 import * as adminUser from "./adminUser";
 import * as adminRole from "./adminRole";
+import * as region from "./region";
 import * as adminOptLog from "./adminOptLog";
 import * as adminMenu from "./adminMenu";
 import * as dict from "./dict";
@@ -17,6 +18,7 @@ export default {
   fileDirectUpload,
   adminUser,
   adminRole,
+  region,
   adminOptLog,
   adminMenu,
   dict,

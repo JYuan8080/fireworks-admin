@@ -2,12 +2,12 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
-/** 新增菜单 POST /system/v1/menus/add */
+/** 新增菜单 POST /system/menus/add */
 export async function addMenu(
   body: API.AdminMenuUpsertRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/menus/add", {
+  return request<API.ResultObject>("/system/menus/add", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -17,13 +17,13 @@ export async function addMenu(
   });
 }
 
-/** 删除菜单 POST /system/v1/menus/delete */
+/** 删除菜单 POST /system/menus/delete */
 export async function deleteMenu(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.deleteMenuParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/menus/delete", {
+  return request<API.ResultObject>("/system/menus/delete", {
     method: "POST",
     params: {
       ...params,
@@ -32,13 +32,13 @@ export async function deleteMenu(
   });
 }
 
-/** 获取菜单详情 POST /system/v1/menus/detail */
+/** 获取菜单详情 POST /system/menus/detail */
 export async function getMenuById(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.getMenuByIdParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultAdminMenuResponse>("/system/v1/menus/detail", {
+  return request<API.ResultAdminMenuResponse>("/system/menus/detail", {
     method: "POST",
     params: {
       ...params,
@@ -47,20 +47,20 @@ export async function getMenuById(
   });
 }
 
-/** 获取菜单树 POST /system/v1/menus/tree */
+/** 获取菜单树 POST /system/menus/tree */
 export async function getMenuTree(options?: { [key: string]: any }) {
-  return request<API.ResultListAdminMenuResponse>("/system/v1/menus/tree", {
+  return request<API.ResultListAdminMenuResponse>("/system/menus/tree", {
     method: "POST",
     ...(options || {}),
   });
 }
 
-/** 更新菜单 POST /system/v1/menus/update */
+/** 更新菜单 POST /system/menus/update */
 export async function updateMenu(
   body: API.AdminMenuUpsertRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/menus/update", {
+  return request<API.ResultObject>("/system/menus/update", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

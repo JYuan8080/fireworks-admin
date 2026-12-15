@@ -168,6 +168,8 @@ export default defineConfig({
   headScripts: [
     // 解决首次加载时白屏的问题
     { src: join(PUBLIC_PATH, 'scripts/loading.js'), async: true },
+    // 天爱验证码：只加载按需加载器，tac.min.js / tac.css 在点击时由 initTAC 动态加载
+    { src: join(PUBLIC_PATH, 'vendor/tianai/tac/load.min.js') },
   ],
 
   //================ pro 插件配置 =================

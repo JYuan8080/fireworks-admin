@@ -7,7 +7,8 @@ import { history, useModel } from '@umijs/max';
 import type { MenuProps } from 'antd';
 import { Spin } from 'antd';
 import React, { startTransition } from 'react';
-import { outLogin } from '@/services/auth';
+import { logout as apiLogout } from '@/services/fireworks-admin/auth';
+import { clearTokens } from '@/utils/authToken';
 import HeaderDropdown from '../HeaderDropdown';
 
 type GlobalHeaderRightProps = {
@@ -37,9 +38,11 @@ const menuItems: MenuProps['items'] = [
 
 const loginOut = async () => {
   try {
-    await outLogin();
+    await apiLogout();
   } catch {
-    // Local logout has already cleared user state; redirect should still proceed.
+    // 接口失败也要清理本地令牌，跳转照常进行
+  } finally {
+    clearTokens();
   }
   const { search, pathname } = window.location;
   const urlParams = new URL(window.location.href).searchParams;

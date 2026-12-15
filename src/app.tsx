@@ -1,5 +1,4 @@
 import type { RuntimeAntdConfig } from '@@/plugin-antd/types';
-import { LinkOutlined } from '@ant-design/icons';
 import type { Settings as LayoutSettings } from '@ant-design/pro-components';
 import { SettingDrawer } from '@ant-design/pro-components';
 import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
@@ -16,14 +15,14 @@ dayjs.locale('zh-cn');
 
 import {
   AvatarDropdown,
-  DocLink,
   ErrorBoundary,
   Footer,
   OfflineBanner,
-  VersionDropdown,
 } from '@/components';
-import type { CurrentUser } from '@/services/auth';
-import { currentUser as queryCurrentUser } from '@/services/auth';
+import Exception403 from '@/pages/exception/403';
+import { getUserInfo } from '@/services/fireworks-admin/adminUser';
+import { ensureAccessToken } from '@/utils/authToken';
+import { getUserAvatarUrl, getUserDisplayName } from '@/utils/userDisplay';
 import defaultSettings from '../config/defaultSettings';
 import { errorConfig } from './requestErrorConfig';
 
@@ -35,17 +34,17 @@ const loginPath = '/user/login';
  * */
 export async function getInitialState(): Promise<{
   settings?: Partial<LayoutSettings>;
-  currentUser?: CurrentUser;
+  currentUser?: API.CurrentAdminUserResponse;
   loading?: boolean;
-  fetchUserInfo?: () => Promise<CurrentUser | undefined>;
+  fetchUserInfo?: () => Promise<API.CurrentAdminUserResponse | undefined>;
   settingDrawerOpen?: boolean;
 }> {
   const fetchUserInfo = async () => {
     try {
-      const msg = await queryCurrentUser({
+      const res = await getUserInfo({
         skipErrorHandler: true,
       });
-      return msg.data;
+      return res.data;
     } catch (_error) {
       const { pathname, search, hash } = history.location;
       history.replace(
@@ -61,6 +60,8 @@ export async function getInitialState(): Promise<{
       location.pathname,
     )
   ) {
+    // 页面刷新后内存中的 accessToken 已丢失，先用 refreshToken 静默续期
+    await ensureAccessToken();
     const currentUser = await fetchUserInfo();
     return {
       fetchUserInfo,
@@ -81,6 +82,9 @@ export const layout: RunTimeLayoutConfig = ({
   initialState,
   setInitialState,
 }) => {
+  const displayName = getUserDisplayName(initialState?.currentUser);
+  const avatarUrl = getUserAvatarUrl(initialState?.currentUser);
+
   return {
     menuItemRender: (item, dom) => {
       if (item.path) {
@@ -92,13 +96,9 @@ export const layout: RunTimeLayoutConfig = ({
       }
       return dom;
     },
-    actionsRender: () => [
-      <DocLink key="doc" />,
-      <VersionDropdown key="version" />,
-    ],
     avatarProps: {
-      src: initialState?.currentUser?.avatar,
-      title: 'ProUser',
+      src: avatarUrl,
+      title: displayName,
       render: (_, avatarChildren) => (
         <AvatarDropdown>{avatarChildren}</AvatarDropdown>
       ),
@@ -136,20 +136,13 @@ export const layout: RunTimeLayoutConfig = ({
         width: '331px',
       },
     ],
-    links: isDev
-      ? [
-          <Link key="openapi" to="/umi/plugin/openapi" target="_blank">
-            <LinkOutlined />
-            <span>OpenAPI 文档</span>
-          </Link>,
-        ]
-      : [],
+    links: [],
     // Replace ProLayout's default ErrorBoundary with our offline-aware version,
     // so chunk load errors show friendly messages instead of "Something went wrong."
     ErrorBoundary,
     menuHeaderRender: undefined,
-    // 自定义 403 页面
-    // unAccessible: <div>unAccessible</div>,
+    // 路由级权限不足时展示 403 页面
+    unAccessible: <Exception403 />,
     // 增加一个 loading 的状态
     childrenRender: (children) => {
       // if (initialState?.loading) return <PageLoading />;
@@ -196,8 +189,8 @@ export const antd: RuntimeAntdConfig = (memo) => {
  * @doc https://umijs.org/docs/max/request#配置
  */
 export const request: RequestConfig = {
-  // TODO: 接入自建后端后在这里配置接口地址（默认同源，由部署层反向代理 /api）
-  baseURL: '',
+  // 接入自建后端后在这里配置接口地址（默认同源，由部署层反向代理 /api）
+  baseURL: isDev ? '/api' : 'https://www.fireworksmeet.com/api',
   ...errorConfig,
 };
 

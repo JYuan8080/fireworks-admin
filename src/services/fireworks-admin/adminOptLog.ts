@@ -2,21 +2,21 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
-/** 清空操作日志 POST /system/v1/opt-logs/clear */
+/** 清空操作日志 POST /system/opt-logs/clear */
 export async function clearOptLogs(options?: { [key: string]: any }) {
-  return request<API.ResultObject>("/system/v1/opt-logs/clear", {
+  return request<API.ResultObject>("/system/opt-logs/clear", {
     method: "POST",
     ...(options || {}),
   });
 }
 
-/** 分页查询操作日志 POST /system/v1/opt-logs/page */
+/** 分页查询操作日志 POST /system/opt-logs/page */
 export async function getOptLogPage(
   body: API.AdminOptLogPageRequest,
   options?: { [key: string]: any }
 ) {
   return request<API.ResultPageResponseAdminOptLogResponse>(
-    "/system/v1/opt-logs/page",
+    "/system/opt-logs/page",
     {
       method: "POST",
       headers: {

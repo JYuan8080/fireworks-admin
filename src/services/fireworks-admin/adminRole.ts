@@ -2,12 +2,12 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
-/** 新增角色 POST /system/v1/roles/add */
+/** 新增角色 POST /system/roles/add */
 export async function addRole(
   body: API.AdminRoleUpsertRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/roles/add", {
+  return request<API.ResultObject>("/system/roles/add", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -17,12 +17,12 @@ export async function addRole(
   });
 }
 
-/** 分配菜单权限 POST /system/v1/roles/assign-menus */
+/** 分配菜单权限 POST /system/roles/assign-menus */
 export async function assignMenus(
   body: API.AdminRoleMenuAssignRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/roles/assign-menus", {
+  return request<API.ResultObject>("/system/roles/assign-menus", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,12 +32,12 @@ export async function assignMenus(
   });
 }
 
-/** 配置角色数据范围 POST /system/v1/roles/data-scope */
+/** 配置角色数据范围 POST /system/roles/data-scope */
 export async function updateDataScope(
   body: API.AdminRoleDataScopeRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/roles/data-scope", {
+  return request<API.ResultObject>("/system/roles/data-scope", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -47,12 +47,12 @@ export async function updateDataScope(
   });
 }
 
-/** 删除角色 POST /system/v1/roles/delete */
+/** 删除角色 POST /system/roles/delete */
 export async function deleteRoles(
   body: API.BatchDeleteRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/roles/delete", {
+  return request<API.ResultObject>("/system/roles/delete", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -62,13 +62,13 @@ export async function deleteRoles(
   });
 }
 
-/** 获取角色详情 POST /system/v1/roles/detail */
+/** 获取角色详情 POST /system/roles/detail */
 export async function getRoleById(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.getRoleByIdParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultAdminRoleResponse>("/system/v1/roles/detail", {
+  return request<API.ResultAdminRoleResponse>("/system/roles/detail", {
     method: "POST",
     params: {
       ...params,
@@ -77,21 +77,21 @@ export async function getRoleById(
   });
 }
 
-/** 获取角色列表 POST /system/v1/roles/list */
+/** 获取角色列表 POST /system/roles/list */
 export async function getRoleList(options?: { [key: string]: any }) {
-  return request<API.ResultListAdminRoleResponse>("/system/v1/roles/list", {
+  return request<API.ResultListAdminRoleResponse>("/system/roles/list", {
     method: "POST",
     ...(options || {}),
   });
 }
 
-/** 获取角色的菜单ID列表 POST /system/v1/roles/menus */
+/** 获取角色的菜单ID列表 POST /system/roles/menus */
 export async function getRoleMenuIds(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.getRoleMenuIdsParams,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultListLong>("/system/v1/roles/menus", {
+  return request<API.ResultListLong>("/system/roles/menus", {
     method: "POST",
     params: {
       ...params,
@@ -100,13 +100,13 @@ export async function getRoleMenuIds(
   });
 }
 
-/** 分页查询角色 POST /system/v1/roles/page */
+/** 分页查询角色 POST /system/roles/page */
 export async function getRolePage(
   body: API.AdminRolePageRequest,
   options?: { [key: string]: any }
 ) {
   return request<API.ResultPageResponseAdminRoleResponse>(
-    "/system/v1/roles/page",
+    "/system/roles/page",
     {
       method: "POST",
       headers: {
@@ -118,12 +118,12 @@ export async function getRolePage(
   );
 }
 
-/** 更新角色 POST /system/v1/roles/update */
+/** 更新角色 POST /system/roles/update */
 export async function updateRole(
   body: API.AdminRoleUpsertRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/v1/roles/update", {
+  return request<API.ResultObject>("/system/roles/update", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
