@@ -1,3 +1,4 @@
+import { history } from '@umijs/max';
 import { refreshToken as refreshTokenApi } from '@/services/fireworks-admin/auth';
 
 /**
@@ -185,7 +186,10 @@ export async function ensureAccessToken(): Promise<string | null> {
 
 let redirecting = false;
 
-/** 清空令牌并跳转登录页（已在登录页时不跳，避免死循环） */
+/**
+ * 清空令牌并跳转登录页（已在登录页时不跳，避免死循环）。
+ * 用 SPA 内跳转而不是 window.location.href，避免整页重载导致首屏 loading 再走一遍。
+ */
 export function redirectToLogin(): void {
   if (typeof window === 'undefined') {
     return;
@@ -197,5 +201,6 @@ export function redirectToLogin(): void {
   }
   redirecting = true;
   const redirect = encodeURIComponent(pathname + search);
-  window.location.href = `/user/login?redirect=${redirect}`;
+  history.replace(`/user/login?redirect=${redirect}`);
+  redirecting = false;
 }
