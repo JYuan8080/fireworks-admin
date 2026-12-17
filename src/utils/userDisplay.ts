@@ -5,7 +5,7 @@ const DEFAULT_AVATAR_URL =
 /** 显示名：昵称 > 真实姓名 > 账号 > 兜底文案 */
 export const getUserDisplayName = (
   user?: API.CurrentAdminUserResponse,
-): string | undefined => user?.nickname || user?.realName || user?.account;
+): string | undefined => user?.nickname || user?.realName;
 
 /** 头像地址；无头像时返回 undefined，由各处的默认头像兜底 */
 export const getUserAvatarUrl = (

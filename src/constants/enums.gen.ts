@@ -41,14 +41,14 @@ export const CaptchaTypeLabels: Record<CaptchaType, string> = {
   [CaptchaType.POW]: '工作量证明',
 };
 
-/** 手机号 / 邮箱 / 登录账号 / 微信 */
+/** 手机号 / 邮箱 / 工号 / 微信 */
 export const CredentialType = {
   /** 手机号 */
   PHONE: 10,
   /** 邮箱 */
   EMAIL: 20,
-  /** 登录账号 */
-  ACCOUNT: 30,
+  /** 工号 */
+  USER_NO: 30,
   /** 微信 */
   WECHAT: 40,
 } as const;
@@ -57,7 +57,7 @@ export type CredentialType = (typeof CredentialType)[keyof typeof CredentialType
 export const CredentialTypeLabels: Record<CredentialType, string> = {
   [CredentialType.PHONE]: '手机号',
   [CredentialType.EMAIL]: '邮箱',
-  [CredentialType.ACCOUNT]: '登录账号',
+  [CredentialType.USER_NO]: '工号',
   [CredentialType.WECHAT]: '微信',
 };
 

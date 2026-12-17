@@ -2,19 +2,22 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
-/** 新增用户 POST /system/users/add */
+/** 新增用户（返回一次性临时密码） POST /system/users/add */
 export async function addUser(
   body: API.AdminUserUpsertRequest,
   options?: { [key: string]: any }
 ) {
-  return request<API.ResultObject>("/system/users/add", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    data: body,
-    ...(options || {}),
-  });
+  return request<API.ResultAdminUserTemporaryPasswordResponse>(
+    "/system/users/add",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      data: body,
+      ...(options || {}),
+    }
+  );
 }
 
 /** 注销用户（释放登录凭据） POST /system/users/cancel */
@@ -105,6 +108,24 @@ export async function getUserPage(
         "Content-Type": "application/json",
       },
       data: body,
+      ...(options || {}),
+    }
+  );
+}
+
+/** 重置用户密码（返回一次性临时密码） POST /system/users/reset-password */
+export async function resetPassword(
+  // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
+  params: API.resetPasswordParams,
+  options?: { [key: string]: any }
+) {
+  return request<API.ResultAdminUserTemporaryPasswordResponse>(
+    "/system/users/reset-password",
+    {
+      method: "POST",
+      params: {
+        ...params,
+      },
       ...(options || {}),
     }
   );

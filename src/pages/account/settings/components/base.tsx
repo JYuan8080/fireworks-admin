@@ -141,8 +141,8 @@ const BaseView: React.FC = () => {
             >
               <ProFormText
                 width="md"
-                name={FORM_FIELDS.account}
-                label="账号"
+                name={FORM_FIELDS.userNo}
+                label="工号"
                 disabled={true}
               />
               <ProFormText
@@ -157,13 +157,6 @@ const BaseView: React.FC = () => {
                 label="真实姓名"
               />
               <ProFormTextArea name={FORM_FIELDS.profile} label="个人简介" />
-              <ProFormText
-                width="md"
-                name={FORM_FIELDS.phone}
-                label="联系电话"
-                rules={[{ required: true, message: MESSAGES.requiredPhone }]}
-              />
-              <ProFormText width="md" name={FORM_FIELDS.email} label="邮箱" />
               <ProFormSelect
                 width="sm"
                 name={FORM_FIELDS.country}

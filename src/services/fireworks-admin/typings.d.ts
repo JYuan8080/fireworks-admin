@@ -280,10 +280,8 @@ declare namespace API {
   type AdminUserResponse = {
     /** 用户ID */
     id?: number;
-    /** 用户编号（对外标识） */
+    /** 工号（对外标识，同时作为密码登录标识） */
     userNo?: string;
-    /** 登录账号 */
-    account?: string;
     /** 手机号 */
     phone?: string;
     /** 邮箱 */
@@ -308,6 +306,17 @@ declare namespace API {
     roles?: RoleInfo[];
   };
 
+  type AdminUserTemporaryPasswordResponse = {
+    /** 用户ID */
+    userId?: number;
+    /** 工号 */
+    userNo?: string;
+    /** 临时密码（仅本次返回，请通过安全渠道交付用户） */
+    temporaryPassword?: string;
+    /** 临时密码过期时间 */
+    expiresAt?: string;
+  };
+
   type AdminUserUpsertRequest = {
     /** 用户ID（更新时必填） */
     id?: number;
@@ -322,15 +331,11 @@ declare namespace API {
     birthday?: string;
     /** 是否启用 */
     enabled?: boolean;
-    /** 登录账号（创建必填） */
-    account?: string;
-    /** 密码（创建必填；更新时为空表示不变） */
-    password?: string;
-    /** 手机号（可选登录凭据） */
-    phone?: string;
-    /** 邮箱（可选登录凭据；更新时传空串表示解绑） */
+    /** 手机号（必填登录凭据） */
+    phone: string;
+    /** 邮箱（可选登录凭据，传空串表示解绑） */
     email?: string;
-    /** 所属部门ID */
+    /** 所属角色ID */
     roleIds?: number[];
   };
 
@@ -383,13 +388,29 @@ declare namespace API {
 
   type CaptchaType = 10 | 20 | 30 | 40 | 50;
 
+  type ChangePasswordRequest = {
+    /** 原密码 */
+    oldPassword: string;
+    /** 新密码 */
+    newPassword: string;
+  };
+
+  type ChangeTemporaryPasswordRequest = {
+    /** 登录返回的首次改密令牌 */
+    changePasswordToken: string;
+    /** 临时密码 */
+    oldPassword: string;
+    /** 新密码 */
+    newPassword: string;
+  };
+
   type CredentialType = 10 | 20 | 30 | 40;
 
   type CurrentAdminUserResponse = {
     /** 用户ID */
     userId?: number;
-    /** 登录账号 */
-    account?: string;
+    /** 工号 */
+    userNo?: string;
     /** 昵称 */
     nickname?: string;
     /** 真实姓名 */
@@ -599,7 +620,7 @@ declare namespace API {
 
   type LoginRequest = {
     userType: UserType;
-    /** 登录标识（登录账号 / 邮箱 / 手机号，服务端自动识别） */
+    /** 登录标识（工号 / 手机号 / 邮箱，服务端自动识别） */
     credential: string;
     loginType: LoginType;
     /** 短信验证码（手机验证码登录时必填） */
@@ -619,6 +640,10 @@ declare namespace API {
     expire?: number;
     /** 会话标识（门禁与日志排查用） */
     sessionId?: string;
+    /** 是否需要修改临时密码；为 true 时不返回正式令牌 */
+    mustChangePassword?: boolean;
+    /** 首次登录强制改密令牌 */
+    changePasswordToken?: string;
   };
 
   type LoginType = 10 | 20;
@@ -767,6 +792,10 @@ declare namespace API {
     hasChildren?: boolean;
   };
 
+  type resetPasswordParams = {
+    id: number;
+  };
+
   type ResultAdminDeptResponse = {
     /** 业务码 */
     code?: number;
@@ -805,6 +834,17 @@ declare namespace API {
     code?: number;
     /** 结果集 */
     data?: AdminUserResponse;
+    /** 错误信息 */
+    message?: string;
+    /** 出错的系统 */
+    system?: string;
+  };
+
+  type ResultAdminUserTemporaryPasswordResponse = {
+    /** 业务码 */
+    code?: number;
+    /** 结果集 */
+    data?: AdminUserTemporaryPasswordResponse;
     /** 错误信息 */
     message?: string;
     /** 出错的系统 */

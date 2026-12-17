@@ -2,6 +2,36 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
+/** 修改本人密码 POST /auth/change-password */
+export async function changePassword(
+  body: API.ChangePasswordRequest,
+  options?: { [key: string]: any }
+) {
+  return request<API.ResultObject>("/auth/change-password", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    data: body,
+    ...(options || {}),
+  });
+}
+
+/** 首次登录修改临时密码 POST /auth/change-temporary-password */
+export async function changeTemporaryPassword(
+  body: API.ChangeTemporaryPasswordRequest,
+  options?: { [key: string]: any }
+) {
+  return request<API.ResultObject>("/auth/change-temporary-password", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    data: body,
+    ...(options || {}),
+  });
+}
+
 /** 用户登录 POST /auth/login */
 export async function login(
   body: API.LoginRequest,

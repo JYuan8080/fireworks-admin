@@ -1,7 +1,7 @@
 /** 表单字段名，与 ProForm 的 name / initialValues 保持一致 */
 export const FORM_FIELDS = {
   email: 'email',
-  account: 'account',
+  userNo: 'userNo',
   nickname: 'nickname',
   realName: 'realName',
   profile: 'profile',

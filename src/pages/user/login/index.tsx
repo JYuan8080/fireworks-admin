@@ -1,9 +1,8 @@
 import {
-  AlipayCircleOutlined,
   LockOutlined,
   MobileOutlined,
   UserOutlined,
-  WeiboCircleOutlined,
+  WechatOutlined,
 } from '@ant-design/icons';
 import {
   LoginForm,
@@ -15,7 +14,7 @@ import { Helmet, useModel } from '@umijs/max';
 import { Alert, App, Button, Tabs } from 'antd';
 import { createStyles } from 'antd-style';
 import React, { startTransition, useCallback, useRef, useState } from 'react';
-import { Footer } from '@/components';
+import { ChangePasswordModal, Footer } from '@/components';
 import {
   SliderCaptcha,
   type SliderCaptchaRef,
@@ -43,6 +42,14 @@ type LoginState = {
 type PendingAction =
   | { kind: 'login'; values: LoginFormValues }
   | { kind: 'sms'; phone: string };
+
+/** 首次登录强制修改临时密码的上下文 */
+type TempPasswordSession = {
+  /** 登录返回的改密令牌 */
+  token: string;
+  /** 登录时使用的临时密码 */
+  oldPassword: string;
+};
 
 const getErrorMessage = (error: any, fallback: string): string =>
   error?.info?.message ||
@@ -98,14 +105,7 @@ const ActionIcons = () => {
 
   return (
     <>
-      <AlipayCircleOutlined
-        key="AlipayCircleOutlined"
-        className={styles.action}
-      />
-      <WeiboCircleOutlined
-        key="WeiboCircleOutlined"
-        className={styles.action}
-      />
+      <WechatOutlined key="WechatOutlined" className={styles.action} />
     </>
   );
 };
@@ -129,6 +129,8 @@ const Login: React.FC = () => {
   const [userLoginState, setUserLoginState] = useState<LoginState>({});
   const [type, setType] = useState<LoginType>(LoginType.PASSWORD);
   const [captchaId, setCaptchaId] = useState('');
+  const [tempPwdSession, setTempPwdSession] =
+    useState<TempPasswordSession | null>(null);
   const sliderCaptchaRef = useRef<SliderCaptchaRef | null>(null);
   const pendingRef = useRef<PendingAction | null>(null);
   const { initialState, setInitialState } = useModel('@@initialState');
@@ -178,6 +180,20 @@ const Login: React.FC = () => {
       const res = await apiLogin(body, { skipErrorHandler: true });
 
       const data = res?.data;
+      if (data?.mustChangePassword) {
+        // 临时密码登录：后端不下发正式令牌，需先改密再重新登录
+        setCaptchaId('');
+        setUserLoginState({});
+        if (!data.changePasswordToken) {
+          message.error('登录异常，请重试！');
+          return;
+        }
+        setTempPwdSession({
+          token: data.changePasswordToken,
+          oldPassword: body.password || '',
+        });
+        return;
+      }
       if (!data?.accessToken) {
         setCaptchaId('');
         setUserLoginState({ status: 'error', type });
@@ -245,6 +261,15 @@ const Login: React.FC = () => {
     }
     await doLogin(values, captchaId);
   };
+
+  /** 临时密码修改成功：由用户使用新密码手动重新登录 */
+  const handleTempPasswordChanged = () => {
+    setTempPwdSession(null);
+    setUserLoginState({});
+    setCaptchaId('');
+    message.success('密码修改成功，请使用新密码重新登录');
+  };
+
   const { status, type: loginType } = userLoginState;
 
   return (
@@ -307,11 +332,11 @@ const Login: React.FC = () => {
                   size: 'large',
                   prefix: <UserOutlined />,
                 }}
-                placeholder="请输入用户名"
+                placeholder="请输入工号 / 手机号 / 邮箱"
                 rules={[
                   {
                     required: true,
-                    message: '请输入用户名！',
+                    message: '请输入工号 / 手机号 / 邮箱！',
                   },
                 ]}
               />
@@ -401,6 +426,9 @@ const Login: React.FC = () => {
                 float: 'right',
                 padding: 0,
               }}
+              onClick={() => {
+                message.info('暂不支持自助找回密码，请联系系统管理员重置');
+              }}
             >
               忘记密码
             </Button>
@@ -412,6 +440,13 @@ const Login: React.FC = () => {
           />
         </LoginForm>
       </div>
+      <ChangePasswordModal
+        open={!!tempPwdSession}
+        changePasswordToken={tempPwdSession?.token}
+        oldPassword={tempPwdSession?.oldPassword}
+        onCancel={() => setTempPwdSession(null)}
+        onSuccess={handleTempPasswordChanged}
+      />
       <Footer />
     </div>
   );

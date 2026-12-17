@@ -12,7 +12,7 @@ Other: `npm run preview` / `preview:build` (本地预览), `npm run openapi` (re
 
 ## Critical Rules
 
-- **`src/services/` 下由 openapi 生成的目录禁止手改** — 接入自有后端后修改 `config/oneapi.json` 再执行 `npm run openapi`
+- **`src/services/` 下由 openapi 生成的目录禁止手改** — 后端接口变更后，确认 `config/config.ts` 中 `openAPI.schemaPath`（当前为 `http://localhost:8080/v3/api-docs`）指向正确的后端文档，再执行 `npm run openapi` 重新生成
 - **Biome only** — no ESLint, no Prettier. Both `npm run lint` and `npx antd lint ./src` must pass before commit
 - **Always `npx antd info <Component>` before writing antd code** — don't guess APIs from memory
 - **`npm run simple` is irreversible** — always commit/branch first

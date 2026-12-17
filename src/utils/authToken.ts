@@ -31,6 +31,8 @@ let accessExpireAt: number | null = null;
 const TOKEN_WHITELIST = [
   '/auth/login',
   '/auth/refresh-token',
+  // 首次改密凭请求体里的 changePasswordToken 校验，无需访问令牌
+  '/auth/change-temporary-password',
   '/captcha/*',
   '/public/*',
 ];
@@ -39,6 +41,7 @@ const TOKEN_WHITELIST = [
 const REFRESH_SKIP_LIST = [
   '/auth/login',
   '/auth/refresh-token',
+  '/auth/change-temporary-password',
   '/auth/logout',
   '/captcha/*',
 ];

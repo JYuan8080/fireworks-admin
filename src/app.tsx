@@ -47,9 +47,13 @@ export async function getInitialState(): Promise<{
       return res.data;
     } catch (_error) {
       const { pathname, search, hash } = history.location;
-      history.replace(
-        `${loginPath}?redirect=${encodeURIComponent(pathname + search + hash)}`,
-      );
+      // 401 拦截器可能已通过 redirectToLogin 跳到登录页（history 已更新），
+      // 此时再取 location 会把登录页自己塞进 redirect 参数，导致登录成功后跳回登录页。
+      if (pathname !== loginPath) {
+        history.replace(
+          `${loginPath}?redirect=${encodeURIComponent(pathname + search + hash)}`,
+        );
+      }
     }
     return undefined;
   };
