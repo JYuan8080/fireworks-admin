@@ -2,14 +2,15 @@ import { useModel } from '@umijs/max';
 import { App, Button, List } from 'antd';
 import React, { startTransition, useState } from 'react';
 import { ChangePasswordModal } from '@/components';
+import { PasswordStrength } from '@/constants/enums.gen';
 import { redirectToLogin } from '@/utils/authToken';
 
 type Unpacked<T> = T extends (infer U)[] ? U : T;
 
 const passwordStrength = {
-  strong: <span className="strong">强</span>,
-  medium: <span className="medium">中</span>,
-  weak: <span className="weak">弱 Weak</span>,
+  [PasswordStrength.STRONG]: <span className="text-success">强</span>,
+  [PasswordStrength.MEDIUM]: <span className="text-warning">中</span>,
+  [PasswordStrength.WEAK]: <span className="text-error">弱</span>,
 };
 
 const SecurityView: React.FC = () => {
@@ -33,7 +34,12 @@ const SecurityView: React.FC = () => {
       description: (
         <>
           当前密码强度：
-          {passwordStrength.strong}
+          {
+            passwordStrength[
+              initialState?.currentUser?.passwordStrength ??
+                PasswordStrength.MEDIUM
+            ]
+          }
         </>
       ),
       actions: [

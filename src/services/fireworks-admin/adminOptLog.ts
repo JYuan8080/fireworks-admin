@@ -2,14 +2,6 @@
 /* eslint-disable */
 import { request } from "@umijs/max";
 
-/** 清空操作日志 POST /system/opt-logs/clear */
-export async function clearOptLogs(options?: { [key: string]: any }) {
-  return request<API.ResultObject>("/system/opt-logs/clear", {
-    method: "POST",
-    ...(options || {}),
-  });
-}
-
 /** 分页查询操作日志 POST /system/opt-logs/page */
 export async function getOptLogPage(
   body: API.AdminOptLogPageRequest,

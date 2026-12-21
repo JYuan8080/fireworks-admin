@@ -9,6 +9,7 @@ import {
   redirectToLogin,
   refreshAccessToken,
 } from '@/utils/authToken';
+import { getClientHeaders } from '@/utils/clientHeaders';
 
 /** 记录是否已因 401 刷新并重放过，用于防止无限循环 */
 type RetryableRequestOptions = RequestOptions & {
@@ -76,22 +77,29 @@ export const errorConfig: RequestConfig = {
     },
   },
 
-  // 请求拦截器：为白名单之外的请求附加访问令牌
+  // 请求拦截器：附加客户端上下文头，并为白名单之外的请求附加访问令牌
   requestInterceptors: [
     (config: RequestOptions) => {
+      const headers = {
+        ...getClientHeaders(),
+        ...((config.headers as Record<string, string>) || {}),
+      };
+      const withClientHeaders = { ...config, headers };
+
+      // 登录/刷新令牌/验证码等白名单接口不需要 Authorization，但同样需要客户端上下文
       if (isTokenWhitelisted(config.url)) {
-        return config;
+        return withClientHeaders;
       }
       const token = getAccessToken();
       if (!token) {
         // 放行：内存 accessToken 可能还在续期中；即使确实未登录，
         // 后端也会返回 401，由响应拦截器统一刷新或跳登录
-        return config;
+        return withClientHeaders;
       }
       return {
-        ...config,
+        ...withClientHeaders,
         headers: {
-          ...((config.headers as Record<string, string>) || {}),
+          ...headers,
           Authorization: `Bearer ${token}`,
         },
       };

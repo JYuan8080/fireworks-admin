@@ -26,7 +26,7 @@ function renderErrorFallback(
   const isChunkError = isChunkLoadError(error);
 
   return (
-    <Card variant="borderless" style={{ margin: 24 }}>
+    <Card variant="borderless" className="m-6">
       <Result
         status="error"
         title={isChunkError ? '页面加载失败' : '页面出现错误'}

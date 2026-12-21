@@ -5,7 +5,6 @@ import BaseView from './components/base';
 import BindingView from './components/binding';
 import NotificationView from './components/notification';
 import SecurityView from './components/security';
-import useStyles from './style.style';
 
 type SettingsStateKeys = 'base' | 'security' | 'binding' | 'notification';
 type SettingsState = {
@@ -42,7 +41,6 @@ const SettingsContent: React.FC<{ selectKey: SettingsStateKeys }> = ({
 };
 
 const Settings: React.FC = () => {
-  const { styles } = useStyles();
   const [initConfig, setInitConfig] = useState<SettingsState>({
     mode: 'inline',
     selectKey: 'base',
@@ -83,14 +81,14 @@ const Settings: React.FC = () => {
   return (
     <GridContent>
       <div
-        className={styles.main}
+        className="flex h-full w-full flex-col bg-surface py-4 md:flex-row [&_.ant-list-item]:py-3.5 [&_.ant-list-split_.ant-list-item:last-child]:border-b [&_.ant-list-split_.ant-list-item:last-child]:border-split"
         ref={(ref) => {
           if (ref) {
             dom.current = ref;
           }
         }}
       >
-        <div className={styles.leftMenu}>
+        <div className="w-full md:w-56 md:shrink-0 [&_.ant-menu-horizontal]:font-bold">
           <Menu
             mode={initConfig.mode}
             selectedKeys={[initConfig.selectKey]}
@@ -103,12 +101,15 @@ const Settings: React.FC = () => {
             items={menuItems}
           />
         </div>
-        <div className={styles.right}>
-          <div className={styles.title}>{menuMap[initConfig.selectKey]}</div>
+        <div className="min-w-0 flex-1 p-10 md:px-10 md:py-2">
+          <div className="mb-3 text-xl font-medium leading-7 text-text-primary">
+            {menuMap[initConfig.selectKey]}
+          </div>
           <SettingsContent selectKey={initConfig.selectKey} />
         </div>
       </div>
     </GridContent>
   );
 };
+
 export default Settings;

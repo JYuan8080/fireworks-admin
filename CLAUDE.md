@@ -26,7 +26,7 @@ Other: `npm run preview` / `preview:build` (本地预览), `npm run openapi` (re
 
 **Convention files** (`src/`): `app.tsx` (runtime config + `getInitialState`), `access.ts` (permissions), `global.tsx` (side effects), `loading.tsx`, `typings.d.ts`.
 
-**Auth**: 位于 `src/services/auth.ts`（占位实现，需替换为自有后端接口）。`getInitialState()` 调用 `currentUser()`，失败即跳转登录页。`access.ts`: `canAdmin = currentUser.access === 'admin'`。项目已无 mock 与示例接口。
+**Auth**: 登录与用户信息位于 `src/services/fireworks-admin/`，`getInitialState()` 拉取当前用户，失败即跳转登录页。`access.ts` 按 `currentUser.permissions` 中的权限码（如 `system:user:list`）生成页面与按钮权限，超级管理员（`SUPER_ADMIN`）视为拥有全部权限。项目已无 mock。
 
 **State**: `useModel('filename')` for global hooks (`src/models/`). `useModel('@@initialState')` for currentUser/settings. ProTable `request` prop for most data loading. `@tanstack/react-query` for complex server state.
 

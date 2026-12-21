@@ -25,6 +25,11 @@ export type ChangePasswordModalProps = {
   onSuccess: (newPassword: string) => void;
 };
 
+/** 与后端 RegexPool.REGEX_PWD_STRONG 保持一致 */
+const PASSWORD_STRONG_PATTERN =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?])\S{8,20}$/;
+const PASSWORD_STRONG_MESSAGE = '8-20位，须含大小写字母、数字及特殊字符';
+
 const getErrorMessage = (error: any, fallback: string): string =>
   error?.info?.message ||
   error?.response?.data?.message ||
@@ -88,9 +93,7 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           type="info"
           showIcon
           title="首次登录需修改临时密码，修改成功后请使用新密码重新登录。"
-          style={{
-            marginBottom: 16,
-          }}
+          className="mb-4"
         />
       )}
       <Form
@@ -118,6 +121,10 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           dependencies={['oldPassword']}
           rules={[
             { required: true, message: '请输入新密码' },
+            {
+              pattern: PASSWORD_STRONG_PATTERN,
+              message: PASSWORD_STRONG_MESSAGE,
+            },
             ({ getFieldValue }) => ({
               validator(_, value) {
                 if (!value || value !== getFieldValue('oldPassword')) {
@@ -129,7 +136,7 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           ]}
         >
           <Input.Password
-            placeholder="请输入新密码"
+            placeholder="请输入新密码（8-20位，须含大小写字母、数字及特殊字符）"
             autoComplete="new-password"
           />
         </Form.Item>

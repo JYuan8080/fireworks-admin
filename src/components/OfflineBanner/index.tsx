@@ -27,14 +27,7 @@ const OfflineBanner: React.FC = () => {
       type="warning"
       showIcon
       closable={false}
-      style={{
-        position: 'fixed',
-        top: 8,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 10,
-        maxWidth: 480,
-      }}
+      className="fixed top-2 left-1/2 z-10 max-w-[480px] -translate-x-1/2"
       title="当前处于离线状态，部分功能可能不可用"
     />
   );

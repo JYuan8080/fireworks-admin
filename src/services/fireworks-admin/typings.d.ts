@@ -56,8 +56,10 @@ declare namespace API {
     size?: number;
     /** 上一页返回的游标（Cursor模式使用） */
     cursor?: string;
-    /** 用户ID */
-    userId?: number;
+    /** 用户工号（支持模糊匹配） */
+    userNo?: string;
+    /** 用户姓名（支持模糊匹配） */
+    realName?: string;
     loginType?: LoginType;
     credentialType?: CredentialType;
     /** 是否成功 */
@@ -73,10 +75,10 @@ declare namespace API {
   };
 
   type AdminLoginLogResponse = {
-    /** 日志ID */
-    id?: number;
-    /** 用户ID */
-    userId?: number;
+    /** 用户工号 */
+    userNo?: string;
+    /** 用户姓名 */
+    realName?: string;
     loginType?: LoginType;
     credentialType?: CredentialType;
     /** 凭据脱敏值 */
@@ -93,8 +95,6 @@ declare namespace API {
     browser?: string;
     /** 客户端版本 */
     os?: string;
-    /** 关联会话 ID（UUID） */
-    sessionId?: string;
     /** 浏览器 */
     success?: boolean;
     /** 操作系统 */
@@ -143,6 +143,8 @@ declare namespace API {
     /** 上一页返回的游标（Cursor模式使用） */
     cursor?: string;
     /** 操作人工号 */
+    operatorNo?: string;
+    /** 操作人姓名（模糊匹配） */
     operatorName?: string;
     /** 所属模块 */
     module?: string;
@@ -159,8 +161,6 @@ declare namespace API {
   };
 
   type AdminOptLogResponse = {
-    /** 日志ID */
-    id?: number;
     /** 所属模块 */
     module?: string;
     type?: OptLogType;
@@ -168,18 +168,28 @@ declare namespace API {
     description?: string;
     /** 是否成功 */
     success?: boolean;
-    /** 操作人ID */
-    operatorId?: number;
     /** 操作人工号 */
+    operatorNo?: string;
+    /** 操作人姓名 */
     operatorName?: string;
     /** 客户端IP */
     clientIp?: string;
+    /** 客户端类型 (10:Web, 20:App, 30:小程序, 40:PC, 90:未知) */
+    clientType?: number;
+    /** 客户端版本 */
+    clientVersion?: string;
+    /** User-Agent */
+    userAgent?: string;
     /** 浏览器 */
     browser?: string;
     /** 操作系统 */
     os?: string;
+    /** 链路追踪ID */
+    traceId?: string;
     /** 请求URI */
     requestUri?: string;
+    /** 请求方法 */
+    requestMethod?: string;
     /** 请求参数 */
     argsJson?: string;
     /** 错误信息 */
@@ -391,7 +401,7 @@ declare namespace API {
   type ChangePasswordRequest = {
     /** 原密码 */
     oldPassword: string;
-    /** 新密码 */
+    /** 新密码（8-20位，须含大小写字母、数字及特殊字符） */
     newPassword: string;
   };
 
@@ -400,7 +410,7 @@ declare namespace API {
     changePasswordToken: string;
     /** 临时密码 */
     oldPassword: string;
-    /** 新密码 */
+    /** 新密码（8-20位，须含大小写字母、数字及特殊字符） */
     newPassword: string;
   };
 
@@ -420,10 +430,12 @@ declare namespace API {
     gender?: Gender;
     /** 生日 */
     birthday?: string;
-    /** 手机号 */
+    /** 手机号（脱敏展示） */
     phone?: string;
-    /** 邮箱 */
+    /** 邮箱（脱敏展示） */
     email?: string;
+    /** 当前密码强度 (10:弱, 20:中, 30:强) */
+    passwordStrength?: PasswordStrength;
     status?: UserStatus;
     /** 最后登录时间 */
     lastLoginAt?: string;
@@ -746,6 +758,8 @@ declare namespace API {
     /** 下一页游标（Cursor模式使用） */
     nextCursor?: string;
   };
+
+  type PasswordStrength = 10 | 20 | 30;
 
   type PhoneCaptchaRequest = {
     /** 手机号 */

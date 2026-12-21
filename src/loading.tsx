@@ -1,7 +1,7 @@
 import { Skeleton } from 'antd';
 
 const Loading: React.FC = () => (
-  <Skeleton style={{ padding: '24px 40px', height: '60vh' }} active />
+  <Skeleton className="h-[60vh] px-10 py-6" active />
 );
 
 export default Loading;

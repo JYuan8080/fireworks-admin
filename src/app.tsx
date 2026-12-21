@@ -17,6 +17,9 @@ import {
   AvatarDropdown,
   ErrorBoundary,
   Footer,
+  HeaderHelp,
+  HeaderNotification,
+  HeaderSearch,
   OfflineBanner,
 } from '@/components';
 import Exception403 from '@/pages/exception/403';
@@ -100,6 +103,11 @@ export const layout: RunTimeLayoutConfig = ({
       }
       return dom;
     },
+    actionsRender: () => [
+      <HeaderSearch key="search" />,
+      <HeaderNotification key="notification" />,
+      <HeaderHelp key="help" />,
+    ],
     avatarProps: {
       src: avatarUrl,
       title: displayName,

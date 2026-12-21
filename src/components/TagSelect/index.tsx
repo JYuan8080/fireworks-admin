@@ -2,7 +2,6 @@ import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import { Button, Tag } from 'antd';
 import { clsx } from 'clsx';
 import React, { type FC, useMemo, useState } from 'react';
-import useStyles from './index.style';
 
 const { CheckableTag } = Tag;
 interface TagSelectOptionProps {
@@ -54,7 +53,6 @@ interface TagSelectProps {
 const TagSelect: FC<TagSelectProps> & {
   Option: typeof TagSelectOption;
 } = (props) => {
-  const { styles } = useStyles();
   const {
     children,
     hideCheckAll = false,
@@ -108,10 +106,15 @@ const TagSelect: FC<TagSelectProps> & {
     collapseText = '收起',
     selectAllText = '全部',
   } = actionsText;
-  const cls = clsx(styles.tagSelect, className, {
-    [styles.hasExpandTag]: expandable,
-    [styles.expanded]: expand,
-  });
+  const cls = clsx(
+    'relative -ml-2 max-h-8 overflow-hidden leading-8 transition-all duration-300 select-none',
+    '[&_.ant-tag]:mr-6 [&_.ant-tag]:px-2 [&_.ant-tag]:text-sm',
+    className,
+    {
+      'pr-[50px]': expandable,
+      'max-h-[200px]': expand,
+    },
+  );
   return (
     <div className={cls} style={style}>
       {hideCheckAll ? null : (
@@ -138,7 +141,7 @@ const TagSelect: FC<TagSelectProps> & {
       {expandable && (
         <Button
           type="link"
-          className={styles.trigger}
+          className="absolute top-0 right-0 [&_span.anticon]:text-xs"
           onClick={() => setExpand((prev) => !prev)}
         >
           {expand ? (

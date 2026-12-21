@@ -1,6 +1,5 @@
 /** 表单字段名，与 ProForm 的 name / initialValues 保持一致 */
 export const FORM_FIELDS = {
-  email: 'email',
   userNo: 'userNo',
   nickname: 'nickname',
   realName: 'realName',
@@ -8,7 +7,6 @@ export const FORM_FIELDS = {
   country: 'country',
   region: 'region',
   address: 'address',
-  phone: 'phone',
 } as const;
 
 /** 表单选项与查询参数常量 */

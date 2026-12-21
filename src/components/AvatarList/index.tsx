@@ -1,7 +1,6 @@
 import { Avatar, Tooltip } from 'antd';
 import { clsx } from 'clsx';
 import React from 'react';
-import useStyles from './index.style';
 
 export declare type SizeType = number | 'small' | 'default' | 'large';
 
@@ -24,24 +23,26 @@ export type AvatarListProps = {
     | React.ReactElement<AvatarItemProps>[];
 };
 
-const avatarSizeToClassName = (styles: any, size?: SizeType | 'mini') =>
-  clsx(styles.avatarItem, {
-    [styles.avatarItemLarge]: size === 'large',
-    [styles.avatarItemSmall]: size === 'small',
-    [styles.avatarItemMini]: size === 'mini',
-  });
+const avatarSizeToClassName = (size?: SizeType | 'mini') =>
+  clsx(
+    'inline-block -ml-2 text-sm [&_.ant-avatar]:border [&_.ant-avatar]:border-border',
+    {
+      'size-10': size === 'large',
+      'size-6': size === 'small',
+      'size-5 [&_.ant-avatar]:size-5 [&_.ant-avatar]:leading-5 [&_.ant-avatar-string]:text-xs [&_.ant-avatar-string]:leading-[18px]':
+        size === 'mini',
+      'size-8': size !== 'large' && size !== 'small' && size !== 'mini',
+    },
+  );
 
 const Item: React.FC<AvatarItemProps> = ({ src, size, tips, onClick }) => {
-  const { styles } = useStyles();
-  const cls = avatarSizeToClassName(styles, size);
+  const cls = avatarSizeToClassName(size);
   const avatar = tips ? (
     <Tooltip title={tips}>
       <Avatar
         src={src}
         size={size}
-        style={{
-          cursor: onClick ? 'pointer' : undefined,
-        }}
+        className={onClick ? 'cursor-pointer' : undefined}
       />
     </Tooltip>
   ) : (
@@ -51,7 +52,11 @@ const Item: React.FC<AvatarItemProps> = ({ src, size, tips, onClick }) => {
   return (
     <li className={cls}>
       {onClick ? (
-        <button type="button" className={styles.avatarButton} onClick={onClick}>
+        <button
+          type="button"
+          className="cursor-pointer border-0 bg-transparent p-0"
+          onClick={onClick}
+        >
           {avatar}
         </button>
       ) : (
@@ -64,9 +69,8 @@ const Item: React.FC<AvatarItemProps> = ({ src, size, tips, onClick }) => {
 const AvatarList: React.FC<AvatarListProps> & {
   Item: typeof Item;
 } = ({ children, size, maxLength = 5, excessItemsStyle, ...other }) => {
-  const { styles } = useStyles();
   const numOfChildren = React.Children.count(children);
-  const numToShow = maxLength >= numOfChildren ? numOfChildren : maxLength;
+  const numToShow = Math.min(maxLength, numOfChildren);
   const childrenArray = React.Children.toArray(
     children,
   ) as React.ReactElement<AvatarItemProps>[];
@@ -76,7 +80,7 @@ const AvatarList: React.FC<AvatarListProps> & {
     }),
   );
   if (numToShow < numOfChildren) {
-    const cls = avatarSizeToClassName(styles, size);
+    const cls = avatarSizeToClassName(size);
     childrenWithProps.push(
       <li key="exceed" className={cls}>
         <Avatar
@@ -87,7 +91,10 @@ const AvatarList: React.FC<AvatarListProps> & {
     );
   }
   return (
-    <div {...other} className={styles.avatarList}>
+    <div
+      {...other}
+      className="inline-block [&_ul]:ml-2 [&_ul]:inline-block [&_ul]:text-[0px]"
+    >
       <ul> {childrenWithProps} </ul>
     </div>
   );

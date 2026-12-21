@@ -2,13 +2,12 @@ import { UploadOutlined } from '@ant-design/icons';
 import type { ProFormInstance } from '@ant-design/pro-components';
 import {
   ProForm,
-  ProFormCascader,
   ProFormSelect,
   ProFormText,
   ProFormTextArea,
 } from '@ant-design/pro-components';
 import { useQuery } from '@tanstack/react-query';
-import { Avatar, Button, message, Upload } from 'antd';
+import { Avatar, Button, Cascader, Form, message, Upload } from 'antd';
 import React from 'react';
 import services from '@/services/fireworks-admin';
 import { getUserAvatarUrl } from '@/utils/userDisplay';
@@ -27,7 +26,6 @@ import {
   ROOT_PARENT_CODE,
   SUBMITTER_INDEX,
 } from '../constants';
-import useStyles from './index.style';
 
 /** Cascader 选项：isLeaf 由后端 hasChildren 决定，children 由 loadData 动态填充 */
 type RegionOption = {
@@ -84,7 +82,6 @@ const handleFinish = async () => {
 };
 
 const BaseView: React.FC = () => {
-  const { styles } = useStyles();
   const formRef = React.useRef<ProFormInstance>(undefined);
   const [regionOptions, setRegionOptions] = React.useState<RegionOption[]>([]);
 
@@ -122,10 +119,10 @@ const BaseView: React.FC = () => {
   };
 
   return (
-    <div className={styles.baseView}>
+    <div className="flex flex-row pt-3 max-[1200px]:flex-col-reverse [&_.ant-form-item_.ant-form-item-control]:w-full">
       {loading ? null : (
         <>
-          <div className={styles.left}>
+          <div className="min-w-56 max-w-md">
             <ProForm
               formRef={formRef}
               layout="vertical"
@@ -163,17 +160,19 @@ const BaseView: React.FC = () => {
                 label="国家/地区"
                 options={COUNTRY_OPTIONS}
               />
-              <ProFormCascader
-                width="md"
+              <Form.Item
+                className="max-w-md"
                 name={FORM_FIELDS.region}
                 label="所在地区"
-                fieldProps={{
-                  options: regionOptions,
-                  loadData: loadRegionData,
-                  fieldNames: REGION_FIELD_NAMES,
-                  changeOnSelect: true,
-                }}
-              />
+              >
+                <Cascader
+                  options={regionOptions}
+                  loadData={loadRegionData}
+                  fieldNames={REGION_FIELD_NAMES}
+                  changeOnSelect
+                  placeholder="请选择所在地区"
+                />
+              </Form.Item>
               <ProFormText
                 width="md"
                 name={FORM_FIELDS.address}
@@ -181,7 +180,7 @@ const BaseView: React.FC = () => {
               />
             </ProForm>
           </div>
-          <div className={styles.right}>
+          <div className="min-w-0 flex-1 pl-26 max-[1200px]:flex max-[1200px]:max-w-md max-[1200px]:flex-col max-[1200px]:items-center max-[1200px]:p-5">
             <AvatarView avatar={getUserAvatarUrl(currentUser)} />
           </div>
         </>
@@ -192,15 +191,16 @@ const BaseView: React.FC = () => {
 export default BaseView;
 
 const AvatarView = ({ avatar }: { avatar?: string }) => {
-  const { styles } = useStyles();
   return (
     <>
-      <div className={styles.avatar_title}>头像</div>
-      <div className={styles.avatar}>
+      <div className="mb-2 h-[22px] text-sm leading-[22px] text-text-primary max-[1200px]:hidden">
+        头像
+      </div>
+      <div className="mb-3 size-36 overflow-hidden [&_img]:w-full">
         <Avatar size={144} shape="square" src={avatar} />
       </div>
       <Upload showUploadList={false}>
-        <div className={styles.button_view}>
+        <div className="w-36 text-center">
           <Button>
             <UploadOutlined />
             更换头像

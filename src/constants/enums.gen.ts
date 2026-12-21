@@ -149,6 +149,23 @@ export const OptLogTypeLabels: Record<OptLogType, string> = {
   [OptLogType.OTHER]: '其他',
 };
 
+/** 弱 / 中 / 强 */
+export const PasswordStrength = {
+  /** 弱 */
+  WEAK: 10,
+  /** 中 */
+  MEDIUM: 20,
+  /** 强 */
+  STRONG: 30,
+} as const;
+export type PasswordStrength = (typeof PasswordStrength)[keyof typeof PasswordStrength];
+
+export const PasswordStrengthLabels: Record<PasswordStrength, string> = {
+  [PasswordStrength.WEAK]: '弱',
+  [PasswordStrength.MEDIUM]: '中',
+  [PasswordStrength.STRONG]: '强',
+};
+
 /** 最新加入 / 最早加入 / 最新操作 / 最早操作 / 最新登录 / 最早登录 */
 export const SortType = {
   /** 最新加入 */

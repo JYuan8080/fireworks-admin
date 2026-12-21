@@ -12,7 +12,6 @@ import {
 } from '@ant-design/pro-components';
 import { Helmet, useModel } from '@umijs/max';
 import { Alert, App, Button, Tabs } from 'antd';
-import { createStyles } from 'antd-style';
 import React, { startTransition, useCallback, useRef, useState } from 'react';
 import { ChangePasswordModal, Footer } from '@/components';
 import {
@@ -75,54 +74,19 @@ const getSafeRedirectUrl = (redirect: string | null): string => {
   }
 };
 
-const useStyles = createStyles(({ token }) => {
-  return {
-    action: {
-      marginLeft: '8px',
-      color: 'rgba(0, 0, 0, 0.2)',
-      fontSize: '24px',
-      verticalAlign: 'middle',
-      cursor: 'pointer',
-      transition: 'color 0.3s',
-      '&:hover': {
-        color: token.colorPrimaryActive,
-      },
-    },
-    container: {
-      display: 'flex',
-      flexDirection: 'column',
-      height: '100vh',
-      overflow: 'auto',
-      backgroundImage:
-        "url('https://mdn.alipayobjects.com/yuyan_qk0oxh/afts/img/V-_oS6r-i7wAAAAAAAAAAAAAFl94AQBr')",
-      backgroundSize: '100% 100%',
-    },
-  };
-});
-
 const ActionIcons = () => {
-  const { styles } = useStyles();
-
   return (
-    <>
-      <WechatOutlined key="WechatOutlined" className={styles.action} />
-    </>
+    <WechatOutlined
+      key="WechatOutlined"
+      className="ml-2 cursor-pointer align-middle text-2xl text-black/20 transition-colors hover:text-primary"
+    />
   );
 };
 
 const LoginMessage: React.FC<{
   content: string;
 }> = ({ content }) => {
-  return (
-    <Alert
-      style={{
-        marginBottom: 24,
-      }}
-      title={content}
-      type="error"
-      showIcon
-    />
-  );
+  return <Alert className="mb-6" title={content} type="error" showIcon />;
 };
 
 const Login: React.FC = () => {
@@ -134,7 +98,6 @@ const Login: React.FC = () => {
   const sliderCaptchaRef = useRef<SliderCaptchaRef | null>(null);
   const pendingRef = useRef<PendingAction | null>(null);
   const { initialState, setInitialState } = useModel('@@initialState');
-  const { styles } = useStyles();
   const { message } = App.useApp();
 
   const fetchUserInfo = async () => {
@@ -273,19 +236,14 @@ const Login: React.FC = () => {
   const { status, type: loginType } = userLoginState;
 
   return (
-    <div className={styles.container}>
+    <div className="flex h-screen flex-col overflow-auto bg-[url('https://mdn.alipayobjects.com/yuyan_qk0oxh/afts/img/V-_oS6r-i7wAAAAAAAAAAAAAFl94AQBr')] bg-[length:100%_100%] bg-no-repeat">
       <Helmet>
         <title>
           登录页
           {Settings.title && ` - ${Settings.title}`}
         </title>
       </Helmet>
-      <div
-        style={{
-          flex: '1',
-          padding: '32px 0',
-        }}
-      >
+      <div className="flex-1 py-8">
         <LoginForm
           contentStyle={{
             minWidth: 280,
@@ -412,20 +370,13 @@ const Login: React.FC = () => {
               />
             </>
           )}
-          <div
-            style={{
-              marginBottom: 24,
-            }}
-          >
+          <div className="mb-6">
             <ProFormCheckbox noStyle name="autoLogin">
               自动登录
             </ProFormCheckbox>
             <Button
               type="link"
-              style={{
-                float: 'right',
-                padding: 0,
-              }}
+              className="float-right p-0"
               onClick={() => {
                 message.info('暂不支持自助找回密码，请联系系统管理员重置');
               }}

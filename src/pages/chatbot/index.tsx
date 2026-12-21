@@ -18,12 +18,10 @@ import React, {
 
 import type { ConversationItem, ParsedMessage } from './data';
 import { createChatProvider } from './service';
-import { useStyles } from './style';
 
 const WELCOME_TEXT = '🤖 你好，有什么可以帮你？';
 
 const TypewriterTitle: React.FC = () => {
-  const { styles } = useStyles();
   const [index, setIndex] = useState(0);
   const done = index >= WELCOME_TEXT.length;
 
@@ -43,7 +41,7 @@ const TypewriterTitle: React.FC = () => {
   return (
     <>
       {WELCOME_TEXT.slice(0, index)}
-      {!done && <span className={styles.cursor}>|</span>}
+      {!done && <span className="animate-pulse">|</span>}
     </>
   );
 };
@@ -82,15 +80,7 @@ const roleConfig: BubbleListProps['role'] = {
   ai: {
     placement: 'start',
     avatar: (
-      <Avatar
-        style={{
-          background: 'transparent',
-          fontSize: 22,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
+      <Avatar className="flex items-center justify-center bg-transparent text-[22px]">
         🤖
       </Avatar>
     ),
@@ -114,7 +104,6 @@ const roleConfig: BubbleListProps['role'] = {
 };
 
 const ChatbotPage: React.FC = () => {
-  const { styles } = useStyles();
   const idCounter = useRef(0);
   const generateId = useCallback(() => `conv-${++idCounter.current}`, []);
 
@@ -236,12 +225,7 @@ const ChatbotPage: React.FC = () => {
     >
       <Card
         variant="borderless"
-        style={{
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-        }}
+        className="flex h-full flex-col overflow-hidden"
         styles={{
           body: {
             flex: 1,
@@ -253,8 +237,8 @@ const ChatbotPage: React.FC = () => {
         }}
       >
         <XProvider>
-          <div className={styles.layout}>
-            <div className={styles.sidebar}>
+          <div className="flex flex-1 overflow-hidden">
+            <div className="flex w-[260px] flex-col overflow-hidden border-r border-border-secondary bg-surface">
               <Conversations
                 items={conversations}
                 activeKey={activeKey}
@@ -289,9 +273,9 @@ const ChatbotPage: React.FC = () => {
               />
             </div>
 
-            <div className={styles.main}>
+            <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-surface">
               {hasMessages && (
-                <div className={styles.messages}>
+                <div className="flex flex-1 flex-col items-center overflow-y-auto p-4 [&>*]:w-full">
                   <Bubble.List
                     items={bubbleItems}
                     role={roleConfig}
@@ -302,10 +286,14 @@ const ChatbotPage: React.FC = () => {
               )}
 
               <div
-                className={hasMessages ? styles.footer : styles.footerCenter}
+                className={
+                  hasMessages
+                    ? 'flex justify-center border-t border-border-secondary p-4'
+                    : 'mt-[-10%] flex flex-1 flex-col items-center justify-center gap-8 p-6'
+                }
               >
                 {!hasMessages && (
-                  <div className={styles.welcomeTitle}>
+                  <div className="text-center text-[32px] font-semibold text-text-primary">
                     <TypewriterTitle />
                   </div>
                 )}
